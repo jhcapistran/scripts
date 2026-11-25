@@ -2,7 +2,7 @@ Stage,AI_category,Data_source,Reports
 Prescreening,Machine Learning,Neuroimaging,0
 Prescreening,Machine Learning,Structured clinical/questionnaire data,4
 Prescreening,Machine Learning,Behavioral images/video/gaze/movement,0
-Prescreening,Machine Learning,Physiological signals,0
+Prescreening,Machine Learning,Physiological signals,1
 Prescreening,Machine Learning,Multiple source categories,2
 Prescreening,Machine Learning,Biological/omics,0
 Prescreening,Machine Learning,Text/language,1
@@ -42,12 +42,12 @@ Prescreening,Not specified,Other biomedical/digital data,0
 Screening,Machine Learning,Neuroimaging,0
 Screening,Machine Learning,Structured clinical/questionnaire data,36
 Screening,Machine Learning,Behavioral images/video/gaze/movement,12
-Screening,Machine Learning,Physiological signals,3
+Screening,Machine Learning,Physiological signals,2
 Screening,Machine Learning,Multiple source categories,1
 Screening,Machine Learning,Biological/omics,2
 Screening,Machine Learning,Text/language,1
 Screening,Machine Learning,Not specified,1
-Screening,Machine Learning,Audio/voice,1
+Screening,Machine Learning,Audio/voice,0
 Screening,Machine Learning,Other biomedical/digital data,1
 Screening,Deep Learning,Neuroimaging,1
 Screening,Deep Learning,Structured clinical/questionnaire data,11
@@ -77,23 +77,23 @@ Screening,Not specified,Multiple source categories,0
 Screening,Not specified,Biological/omics,0
 Screening,Not specified,Text/language,1
 Screening,Not specified,Not specified,0
-Screening,Not specified,Audio/voice,0
+Screening,Not specified,Audio/voice,1
 Screening,Not specified,Other biomedical/digital data,0
 Diagnosis,Machine Learning,Neuroimaging,34
-Diagnosis,Machine Learning,Structured clinical/questionnaire data,17
+Diagnosis,Machine Learning,Structured clinical/questionnaire data,16
 Diagnosis,Machine Learning,Behavioral images/video/gaze/movement,8
 Diagnosis,Machine Learning,Physiological signals,14
 Diagnosis,Machine Learning,Multiple source categories,9
 Diagnosis,Machine Learning,Biological/omics,19
 Diagnosis,Machine Learning,Text/language,0
 Diagnosis,Machine Learning,Not specified,1
-Diagnosis,Machine Learning,Audio/voice,2
+Diagnosis,Machine Learning,Audio/voice,1
 Diagnosis,Machine Learning,Other biomedical/digital data,1
-Diagnosis,Deep Learning,Neuroimaging,47
+Diagnosis,Deep Learning,Neuroimaging,49
 Diagnosis,Deep Learning,Structured clinical/questionnaire data,1
 Diagnosis,Deep Learning,Behavioral images/video/gaze/movement,9
 Diagnosis,Deep Learning,Physiological signals,17
-Diagnosis,Deep Learning,Multiple source categories,8
+Diagnosis,Deep Learning,Multiple source categories,7
 Diagnosis,Deep Learning,Biological/omics,0
 Diagnosis,Deep Learning,Text/language,5
 Diagnosis,Deep Learning,Not specified,2
@@ -109,7 +109,7 @@ Diagnosis,Hybrid,Text/language,0
 Diagnosis,Hybrid,Not specified,0
 Diagnosis,Hybrid,Audio/voice,1
 Diagnosis,Hybrid,Other biomedical/digital data,0
-Diagnosis,Not specified,Neuroimaging,2
+Diagnosis,Not specified,Neuroimaging,1
 Diagnosis,Not specified,Structured clinical/questionnaire data,0
 Diagnosis,Not specified,Behavioral images/video/gaze/movement,1
 Diagnosis,Not specified,Physiological signals,0
@@ -117,7 +117,7 @@ Diagnosis,Not specified,Multiple source categories,1
 Diagnosis,Not specified,Biological/omics,0
 Diagnosis,Not specified,Text/language,0
 Diagnosis,Not specified,Not specified,1
-Diagnosis,Not specified,Audio/voice,0
+Diagnosis,Not specified,Audio/voice,1
 Diagnosis,Not specified,Other biomedical/digital data,0
 Prognosis,Machine Learning,Neuroimaging,2
 Prognosis,Machine Learning,Structured clinical/questionnaire data,6
@@ -163,20 +163,20 @@ Monitoring/intervention,Machine Learning,Neuroimaging,0
 Monitoring/intervention,Machine Learning,Structured clinical/questionnaire data,2
 Monitoring/intervention,Machine Learning,Behavioral images/video/gaze/movement,1
 Monitoring/intervention,Machine Learning,Physiological signals,1
-Monitoring/intervention,Machine Learning,Multiple source categories,1
+Monitoring/intervention,Machine Learning,Multiple source categories,0
 Monitoring/intervention,Machine Learning,Biological/omics,1
 Monitoring/intervention,Machine Learning,Text/language,0
-Monitoring/intervention,Machine Learning,Not specified,0
+Monitoring/intervention,Machine Learning,Not specified,1
 Monitoring/intervention,Machine Learning,Audio/voice,0
 Monitoring/intervention,Machine Learning,Other biomedical/digital data,0
 Monitoring/intervention,Deep Learning,Neuroimaging,0
-Monitoring/intervention,Deep Learning,Structured clinical/questionnaire data,0
+Monitoring/intervention,Deep Learning,Structured clinical/questionnaire data,1
 Monitoring/intervention,Deep Learning,Behavioral images/video/gaze/movement,7
 Monitoring/intervention,Deep Learning,Physiological signals,0
 Monitoring/intervention,Deep Learning,Multiple source categories,5
 Monitoring/intervention,Deep Learning,Biological/omics,0
 Monitoring/intervention,Deep Learning,Text/language,3
-Monitoring/intervention,Deep Learning,Not specified,1
+Monitoring/intervention,Deep Learning,Not specified,0
 Monitoring/intervention,Deep Learning,Audio/voice,1
 Monitoring/intervention,Deep Learning,Other biomedical/digital data,0
 Monitoring/intervention,Hybrid,Neuroimaging,0
@@ -200,7 +200,7 @@ Monitoring/intervention,Not specified,Not specified,1
 Monitoring/intervention,Not specified,Audio/voice,1
 Monitoring/intervention,Not specified,Other biomedical/digital data,2
 Not specified,Machine Learning,Neuroimaging,5
-Not specified,Machine Learning,Structured clinical/questionnaire data,6
+Not specified,Machine Learning,Structured clinical/questionnaire data,7
 Not specified,Machine Learning,Behavioral images/video/gaze/movement,0
 Not specified,Machine Learning,Physiological signals,0
 Not specified,Machine Learning,Multiple source categories,3

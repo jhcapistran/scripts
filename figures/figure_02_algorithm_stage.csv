@@ -1,45 +1,45 @@
 Algorithm_family,Primary_functional_stage,Reports
 Convolutional neural networks,Prescreening,0
-Convolutional neural networks,Screening,18
-Convolutional neural networks,Diagnosis,33
+Convolutional neural networks,Screening,20
+Convolutional neural networks,Diagnosis,35
 Convolutional neural networks,Prognosis,0
-Convolutional neural networks,Monitoring/intervention,6
-Convolutional neural networks,Not specified,2
-Support vector machines / regression,Prescreening,1
-Support vector machines / regression,Screening,7
-Support vector machines / regression,Diagnosis,24
+Convolutional neural networks,Monitoring/intervention,5
+Convolutional neural networks,Not specified,3
+Support vector machines / regression,Prescreening,2
+Support vector machines / regression,Screening,6
+Support vector machines / regression,Diagnosis,20
 Support vector machines / regression,Prognosis,5
 Support vector machines / regression,Monitoring/intervention,1
 Support vector machines / regression,Not specified,0
 Random forests,Prescreening,1
-Random forests,Screening,10
-Random forests,Diagnosis,16
-Random forests,Prognosis,3
+Random forests,Screening,8
+Random forests,Diagnosis,14
+Random forests,Prognosis,2
 Random forests,Monitoring/intervention,0
 Random forests,Not specified,4
 Transformers,Prescreening,0
 Transformers,Screening,3
-Transformers,Diagnosis,9
+Transformers,Diagnosis,10
 Transformers,Prognosis,2
 Transformers,Monitoring/intervention,5
 Transformers,Not specified,3
 Boosted-tree methods,Prescreening,0
 Boosted-tree methods,Screening,7
-Boosted-tree methods,Diagnosis,12
+Boosted-tree methods,Diagnosis,11
 Boosted-tree methods,Prognosis,1
 Boosted-tree methods,Monitoring/intervention,1
 Boosted-tree methods,Not specified,0
 Decision trees / rules,Prescreening,3
-Decision trees / rules,Screening,8
-Decision trees / rules,Diagnosis,5
+Decision trees / rules,Screening,7
+Decision trees / rules,Diagnosis,6
 Decision trees / rules,Prognosis,2
 Decision trees / rules,Monitoring/intervention,0
 Decision trees / rules,Not specified,1
 Logistic regression,Prescreening,1
-Logistic regression,Screening,4
+Logistic regression,Screening,3
 Logistic regression,Diagnosis,9
 Logistic regression,Prognosis,1
-Logistic regression,Monitoring/intervention,1
+Logistic regression,Monitoring/intervention,0
 Logistic regression,Not specified,2
 Graph neural networks,Prescreening,0
 Graph neural networks,Screening,0
@@ -49,36 +49,36 @@ Graph neural networks,Monitoring/intervention,0
 Graph neural networks,Not specified,0
 MLP / feedforward neural networks,Prescreening,0
 MLP / feedforward neural networks,Screening,2
-MLP / feedforward neural networks,Diagnosis,7
-MLP / feedforward neural networks,Prognosis,0
+MLP / feedforward neural networks,Diagnosis,8
+MLP / feedforward neural networks,Prognosis,1
 MLP / feedforward neural networks,Monitoring/intervention,1
 MLP / feedforward neural networks,Not specified,0
 Clustering,Prescreening,0
 Clustering,Screening,1
-Clustering,Diagnosis,7
+Clustering,Diagnosis,4
 Clustering,Prognosis,0
-Clustering,Monitoring/intervention,1
-Clustering,Not specified,3
+Clustering,Monitoring/intervention,0
+Clustering,Not specified,5
 Other specified computational methods,Prescreening,0
 Other specified computational methods,Screening,2
-Other specified computational methods,Diagnosis,6
+Other specified computational methods,Diagnosis,4
 Other specified computational methods,Prognosis,0
-Other specified computational methods,Monitoring/intervention,1
-Other specified computational methods,Not specified,4
+Other specified computational methods,Monitoring/intervention,0
+Other specified computational methods,Not specified,0
 Other linear / regression models,Prescreening,0
 Other linear / regression models,Screening,1
-Other linear / regression models,Diagnosis,2
+Other linear / regression models,Diagnosis,3
 Other linear / regression models,Prognosis,1
 Other linear / regression models,Monitoring/intervention,0
 Other linear / regression models,Not specified,2
 Recurrent neural networks,Prescreening,0
 Recurrent neural networks,Screening,4
-Recurrent neural networks,Diagnosis,1
+Recurrent neural networks,Diagnosis,2
 Recurrent neural networks,Prognosis,0
 Recurrent neural networks,Monitoring/intervention,0
 Recurrent neural networks,Not specified,0
 k-nearest neighbors,Prescreening,0
-k-nearest neighbors,Screening,1
+k-nearest neighbors,Screening,0
 k-nearest neighbors,Diagnosis,4
 k-nearest neighbors,Prognosis,0
 k-nearest neighbors,Monitoring/intervention,0
@@ -108,20 +108,20 @@ Other specified neural architectures,Prognosis,0
 Other specified neural architectures,Monitoring/intervention,0
 Other specified neural architectures,Not specified,0
 Multiple models: no unique principal family,Prescreening,2
-Multiple models: no unique principal family,Screening,28
-Multiple models: no unique principal family,Diagnosis,45
-Multiple models: no unique principal family,Prognosis,6
-Multiple models: no unique principal family,Monitoring/intervention,9
-Multiple models: no unique principal family,Not specified,5
+Multiple models: no unique principal family,Screening,27
+Multiple models: no unique principal family,Diagnosis,37
+Multiple models: no unique principal family,Prognosis,5
+Multiple models: no unique principal family,Monitoring/intervention,8
+Multiple models: no unique principal family,Not specified,4
 Neural networks: subtype unresolved,Prescreening,0
-Neural networks: subtype unresolved,Screening,12
-Neural networks: subtype unresolved,Diagnosis,12
-Neural networks: subtype unresolved,Prognosis,1
-Neural networks: subtype unresolved,Monitoring/intervention,5
-Neural networks: subtype unresolved,Not specified,2
+Neural networks: subtype unresolved,Screening,8
+Neural networks: subtype unresolved,Diagnosis,8
+Neural networks: subtype unresolved,Prognosis,0
+Neural networks: subtype unresolved,Monitoring/intervention,4
+Neural networks: subtype unresolved,Not specified,1
 Principal family not resolved,Prescreening,0
-Principal family not resolved,Screening,0
-Principal family not resolved,Diagnosis,1
-Principal family not resolved,Prognosis,0
-Principal family not resolved,Monitoring/intervention,7
-Principal family not resolved,Not specified,1
+Principal family not resolved,Screening,8
+Principal family not resolved,Diagnosis,17
+Principal family not resolved,Prognosis,2
+Principal family not resolved,Monitoring/intervention,13
+Principal family not resolved,Not specified,5

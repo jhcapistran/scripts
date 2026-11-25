@@ -1,39 +1,105 @@
 {
   "N": 421,
   "stage_counts": {
-    "Diagnosis": 214,
-    "Screening": 110,
-    "Monitoring/intervention": 38,
-    "Not specified": 29,
+    "Prescreening": 9,
+    "Screening": 109,
+    "Diagnosis": 213,
     "Prognosis": 22,
-    "Prescreening": 8
+    "Monitoring/intervention": 38,
+    "Not specified": 30
   },
   "method_counts": {
-    "Machine Learning": 217,
-    "Deep Learning": 160,
+    "Machine Learning": 215,
+    "Deep Learning": 161,
     "Hybrid": 26,
-    "Not specified": 18
+    "Not specified": 19
+  },
+  "source_counts": {
+    "Neuroimaging": 101,
+    "Structured clinical/questionnaire data": 87,
+    "Behavioral images/video/gaze/movement": 66,
+    "Physiological signals": 46,
+    "Multiple source categories": 42,
+    "Biological/omics": 34,
+    "Text/language": 15,
+    "Not specified": 14,
+    "Audio/voice": 9,
+    "Other biomedical/digital data": 7
+  },
+  "family_counts": {
+    "Convolutional neural networks": 63,
+    "Support vector machines / regression": 34,
+    "Random forests": 29,
+    "Transformers": 23,
+    "Boosted-tree methods": 20,
+    "Decision trees / rules": 19,
+    "Logistic regression": 16,
+    "Graph neural networks": 14,
+    "MLP / feedforward neural networks": 12,
+    "Clustering": 10,
+    "Other specified computational methods": 6,
+    "Other linear / regression models": 7,
+    "Recurrent neural networks": 6,
+    "k-nearest neighbors": 4,
+    "Autoencoders": 3,
+    "Discriminant analysis": 2,
+    "Naive Bayes": 2,
+    "Other specified neural architectures": 2,
+    "Multiple models: no unique principal family": 83,
+    "Neural networks: subtype unresolved": 21,
+    "Principal family not resolved": 45
   },
   "integration_counts": {
-    "Research only": 307,
+    "Research only": 306,
     "Proposed only": 95,
     "Evaluated AI use": 18,
-    "Not ascertainable": 1
+    "Not ascertainable": 2
   },
-  "evaluated_subcategories": {
-    "Evaluated AI-supported intervention": 9,
-    "Evaluated at point of use": 7,
-    "Evaluated care-delivery platform": 2
+  "practice_reporting": {
+    "External validation": {
+      "Reported": 42,
+      "Not reported in assessed sources": 371,
+      "Not ascertainable": 8
+    },
+    "Multisource integration": {
+      "Reported": 109,
+      "Not reported in assessed sources": 301,
+      "Not ascertainable": 11
+    },
+    "Explainability (broad)": {
+      "Reported": 255,
+      "Not reported in assessed sources": 165,
+      "Not ascertainable": 1
+    },
+    "Cross-site / cross-dataset evaluation": {
+      "Reported": 83,
+      "Not reported in assessed sources": 332,
+      "Not ascertainable": 6
+    }
   },
   "practices_reported": {
-    "External validation": 26,
-    "Multisource integration": 75,
-    "Explainability (broad)": 136,
-    "Cross-site / cross-dataset evaluation": 17
+    "External validation": 42,
+    "Multisource integration": 109,
+    "Explainability (broad)": 255,
+    "Cross-site / cross-dataset evaluation": 83
   },
   "selected_profiles": {
-    "n_profiles": 17,
-    "reports": 275
+    "n_profiles": 16,
+    "reports": 268
   },
-  "proposed_evaluated_n": 113
+  "timing_counts": [
+    [
+      54,
+      30,
+      11
+    ],
+    [
+      4,
+      1,
+      13
+    ]
+  ],
+  "source_file": "Supplementary_Data_S1.xlsx",
+  "source_sha256": "a40ac8f8ed233aff226eaf24a1d1254ce8884a2e9f9e5750f8dcf0fed4ba50a3",
+  "doi_sha256": "c0391238635a7c8e8c1a4608b1cb72d8a694b658774e326f0908d71df1055a8d"
 }

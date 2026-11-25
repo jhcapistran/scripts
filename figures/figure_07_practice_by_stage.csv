@@ -1,25 +1,25 @@
 Stage,Practice,Denominator,Reported
-Prescreening,External validation,8,0
-Prescreening,Multisource integration,8,1
-Prescreening,Explainability (broad),8,5
-Prescreening,Cross-site / cross-dataset evaluation,8,0
-Screening,External validation,110,7
-Screening,Multisource integration,110,14
-Screening,Explainability (broad),110,35
-Screening,Cross-site / cross-dataset evaluation,110,3
-Diagnosis,External validation,214,15
-Diagnosis,Multisource integration,214,36
-Diagnosis,Explainability (broad),214,76
-Diagnosis,Cross-site / cross-dataset evaluation,214,14
+Prescreening,External validation,9,0
+Prescreening,Multisource integration,9,1
+Prescreening,Explainability (broad),9,9
+Prescreening,Cross-site / cross-dataset evaluation,9,0
+Screening,External validation,109,9
+Screening,Multisource integration,109,21
+Screening,Explainability (broad),109,57
+Screening,Cross-site / cross-dataset evaluation,109,22
+Diagnosis,External validation,213,27
+Diagnosis,Multisource integration,213,49
+Diagnosis,Explainability (broad),213,143
+Diagnosis,Cross-site / cross-dataset evaluation,213,48
 Prognosis,External validation,22,0
-Prognosis,Multisource integration,22,10
-Prognosis,Explainability (broad),22,7
-Prognosis,Cross-site / cross-dataset evaluation,22,0
-Monitoring/intervention,External validation,38,0
-Monitoring/intervention,Multisource integration,38,8
-Monitoring/intervention,Explainability (broad),38,3
-Monitoring/intervention,Cross-site / cross-dataset evaluation,38,0
-Not specified,External validation,29,4
-Not specified,Multisource integration,29,6
-Not specified,Explainability (broad),29,10
-Not specified,Cross-site / cross-dataset evaluation,29,0
+Prognosis,Multisource integration,22,12
+Prognosis,Explainability (broad),22,16
+Prognosis,Cross-site / cross-dataset evaluation,22,1
+Monitoring/intervention,External validation,38,1
+Monitoring/intervention,Multisource integration,38,11
+Monitoring/intervention,Explainability (broad),38,10
+Monitoring/intervention,Cross-site / cross-dataset evaluation,38,5
+Not specified,External validation,30,5
+Not specified,Multisource integration,30,15
+Not specified,Explainability (broad),30,20
+Not specified,Cross-site / cross-dataset evaluation,30,7

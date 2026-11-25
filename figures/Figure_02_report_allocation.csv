@@ -1,17 +1,17 @@
 Report ID,DOI,Primary functional stage,Algorithm family
 S001,10.1109/access.2025.3586314,Screening,Random forests
 S002,10.1038/tp.2015.7,Screening,Multiple models: no unique principal family
-S003,10.1016/j.jprot.2023.104872,Diagnosis,Boosted-tree methods
+S003,10.1016/j.jprot.2023.104872,Diagnosis,Principal family not resolved
 S004,10.1371/journal.pone.0112445,Diagnosis,Multiple models: no unique principal family
 S005,10.1186/s13229-017-0180-6,Screening,Multiple models: no unique principal family
 S006,10.1038/s41598-025-90216-8,Prognosis,Transformers
 S007,10.3390/s24237489,Screening,MLP / feedforward neural networks
 S008,10.1016/j.csl.2018.11.002,Diagnosis,Multiple models: no unique principal family
-S009,10.1109/tai.2024.3439288,Diagnosis,Random forests
+S009,10.1109/tai.2024.3439288,Diagnosis,Principal family not resolved
 S010,10.1001/jamapediatrics.2019.0285,Monitoring/intervention,Principal family not resolved
-S011,10.1155/2023/6330002,Screening,Multiple models: no unique principal family
+S011,10.1155/2023/6330002,Screening,Principal family not resolved
 S012,10.1126/scitranslmed.aag2882,Prognosis,Support vector machines / regression
-S013,10.1007/978-3-031-81083-1_7,Screening,Neural networks: subtype unresolved
+S013,10.1007/978-3-031-81083-1_7,Screening,Multiple models: no unique principal family
 S014,10.1038/s41398-024-02802-5,Diagnosis,Support vector machines / regression
 S015,10.1371/journal.pone.0090405,Diagnosis,Multiple models: no unique principal family
 S016,10.1016/j.bpsc.2020.06.003,Prognosis,Support vector machines / regression
@@ -55,26 +55,26 @@ S053,10.1007/s10803-023-06171-8,Diagnosis,Multiple models: no unique principal f
 S054,10.3390/s18103533,Monitoring/intervention,Neural networks: subtype unresolved
 S055,10.1002/aur.1735,Not specified,Random forests
 S056,10.1109/tnsre.2023.3347134,Diagnosis,Graph neural networks
-S057,10.1016/j.pscychresns.2023.111762,Diagnosis,Support vector machines / regression
+S057,10.1016/j.pscychresns.2023.111762,Diagnosis,Principal family not resolved
 S058,10.1186/s12888-022-03734-4,Diagnosis,Clustering
 S059,10.1109/tnsre.2021.3120024,Diagnosis,Convolutional neural networks
 S060,10.1186/s12859-023-05495-7,Diagnosis,Graph neural networks
-S061,10.1007/978-3-030-59277-6_23,Monitoring/intervention,Convolutional neural networks
+S061,10.1007/978-3-030-59277-6_23,Monitoring/intervention,Principal family not resolved
 S062,10.3233/shti230794,Diagnosis,Convolutional neural networks
 S063,10.1109/jsen.2024.3362341,Diagnosis,Convolutional neural networks
 S064,10.1038/s41598-020-65384-4,Diagnosis,Support vector machines / regression
-S065,10.1016/j.brainres.2019.146457,Prognosis,Neural networks: subtype unresolved
-S066,10.1109/embc40787.2023.10340449,Diagnosis,Multiple models: no unique principal family
+S065,10.1016/j.brainres.2019.146457,Prognosis,MLP / feedforward neural networks
+S066,10.1109/embc40787.2023.10340449,Diagnosis,Principal family not resolved
 S067,10.1016/j.compbiomed.2023.107539,Screening,Multiple models: no unique principal family
 S068,10.1371/journal.pone.0311209,Diagnosis,Neural networks: subtype unresolved
 S069,10.1007/s00330-021-08239-4,Diagnosis,Convolutional neural networks
 S070,10.1038/s41398-025-03566-2,Diagnosis,Boosted-tree methods
 S071,10.1016/j.bpsc.2021.03.015,Not specified,Convolutional neural networks
-S072,10.1055/s-0038-1626727,Monitoring/intervention,Logistic regression
+S072,10.1055/s-0038-1626727,Monitoring/intervention,Principal family not resolved
 S073,10.1109/access.2023.3302903,Diagnosis,Random forests
 S074,10.1007/978-3-031-09342-5_11,Diagnosis,Multiple models: no unique principal family
-S075,10.1016/j.bspc.2024.107466,Diagnosis,Support vector machines / regression
-S076,10.1016/j.ibmed.2023.100102,Diagnosis,Boosted-tree methods
+S075,10.1016/j.bspc.2024.107466,Diagnosis,Principal family not resolved
+S076,10.1016/j.ibmed.2023.100102,Diagnosis,Principal family not resolved
 S077,10.2196/54706,Monitoring/intervention,Transformers
 S078,10.1109/embc44109.2020.9176843,Diagnosis,Random forests
 S079,10.1016/j.bspc.2024.106671,Diagnosis,MLP / feedforward neural networks
@@ -87,10 +87,10 @@ S085,10.1371/journal.pone.0326022,Diagnosis,Support vector machines / regression
 S086,10.1109/tnsre.2020.2991675,Screening,Logistic regression
 S087,10.3389/fnhum.2013.00670,Diagnosis,Support vector machines / regression
 S088,10.1371/journal.pone.0113879,Diagnosis,Naive Bayes
-S089,10.1002/aur.2268,Diagnosis,Clustering
+S089,10.1002/aur.2268,Not specified,Clustering
 S090,10.1016/j.irbm.2023.100780,Prescreening,Support vector machines / regression
-S091,10.1016/j.xhgg.2022.100150,Diagnosis,Clustering
-S092,10.1002/jdn.70034,Screening,Neural networks: subtype unresolved
+S091,10.1016/j.xhgg.2022.100150,Diagnosis,Principal family not resolved
+S092,10.1002/jdn.70034,Screening,Convolutional neural networks
 S093,10.1038/tp.2015.221,Screening,Multiple models: no unique principal family
 S094,10.1097/dbp.0000000000000668,Screening,MLP / feedforward neural networks
 S095,10.1038/s41591-023-02574-3,Screening,Boosted-tree methods
@@ -116,9 +116,9 @@ S114,10.1038/s41598-024-56098-y,Diagnosis,Support vector machines / regression
 S115,10.1007/s10803-016-2718-4,Screening,Decision trees / rules
 S116,10.1186/s12911-022-02050-x,Screening,Decision trees / rules
 S117,10.1109/tcss.2025.3593119,Diagnosis,Neural networks: subtype unresolved
-S118,10.1007/s10803-024-06290-w,Screening,Random forests
+S118,10.1007/s10803-024-06290-w,Screening,Principal family not resolved
 S119,10.1176/appi.ajp.2020.19101091,Diagnosis,Logistic regression
-S120,10.1111/jcpp.13406,Diagnosis,Support vector machines / regression
+S120,10.1111/jcpp.13406,Diagnosis,Principal family not resolved
 S121,10.1016/j.psychres.2023.115050,Diagnosis,Boosted-tree methods
 S122,10.57197/jdr-2023-0004,Screening,Multiple models: no unique principal family
 S123,10.1109/access.2024.3453440,Screening,Convolutional neural networks
@@ -141,7 +141,7 @@ S139,10.1111/jcpp.13650,Diagnosis,Random forests
 S140,10.3233/shti230734,Diagnosis,Boosted-tree methods
 S141,10.1038/s41598-023-40073-0,Monitoring/intervention,Boosted-tree methods
 S142,10.1007/978-981-99-8141-0_12,Diagnosis,Multiple models: no unique principal family
-S143,10.1007/s12031-019-01311-1,Diagnosis,Neural networks: subtype unresolved
+S143,10.1007/s12031-019-01311-1,Diagnosis,MLP / feedforward neural networks
 S144,10.2174/2666082215666191111121115,Screening,Random forests
 S145,10.1016/j.compbiomed.2024.108194,Screening,Support vector machines / regression
 S146,10.1001/jamapediatrics.2021.0530,Screening,Decision trees / rules
@@ -152,7 +152,7 @@ S150,10.1109/thms.2025.3526957,Diagnosis,Random forests
 S151,10.3390/s20236762,Screening,Autoencoders
 S152,10.1016/j.jad.2024.04.049,Screening,Random forests
 S153,10.1038/s41398-019-0631-2,Diagnosis,Clustering
-S154,10.1007/978-3-031-06242-1_27,Monitoring/intervention,Clustering
+S154,10.1007/978-3-031-06242-1_27,Monitoring/intervention,Principal family not resolved
 S155,10.1038/s41598-020-76874-w,Diagnosis,Multiple models: no unique principal family
 S156,10.1155/2022/9410222,Diagnosis,Decision trees / rules
 S157,10.2196/29242,Monitoring/intervention,MLP / feedforward neural networks
@@ -160,10 +160,10 @@ S158,10.1007/s11042-024-18519-y,Screening,Support vector machines / regression
 S159,10.1155/acis/9975499,Screening,Multiple models: no unique principal family
 S160,10.1038/s41598-024-76659-5,Diagnosis,Other linear / regression models
 S161,10.1016/j.cmpb.2024.108492,Screening,Multiple models: no unique principal family
-S162,10.1007/s11682-015-9360-1,Diagnosis,Support vector machines / regression
-S163,10.1109/jbhi.2024.3455942,Prognosis,Multiple models: no unique principal family
+S162,10.1007/s11682-015-9360-1,Diagnosis,Principal family not resolved
+S163,10.1109/jbhi.2024.3455942,Prognosis,Principal family not resolved
 S164,10.1016/j.sciaf.2018.e00019,Diagnosis,Support vector machines / regression
-S165,10.1016/j.neucom.2025.130780,Diagnosis,Multiple models: no unique principal family
+S165,10.1016/j.neucom.2025.130780,Diagnosis,Boosted-tree methods
 S166,10.1186/s13229-022-00491-9,Diagnosis,Random forests
 S167,10.1016/j.pscychresns.2024.111822,Diagnosis,Support vector machines / regression
 S168,10.1016/j.bpsc.2021.08.009,Prognosis,Random forests
@@ -174,12 +174,12 @@ S172,10.1109/embc46164.2021.9630150,Diagnosis,Other specified neural architectur
 S173,10.1145/3699749,Screening,Logistic regression
 S174,10.1007/s11011-025-01604-y,Diagnosis,Random forests
 S175,10.1038/s41598-024-71174-z,Diagnosis,Convolutional neural networks
-S176,10.1007/s13042-022-01554-2,Screening,Random forests
+S176,10.1007/s13042-022-01554-2,Screening,Principal family not resolved
 S177,10.1007/s11596-024-2938-3,Monitoring/intervention,Principal family not resolved
 S178,10.1007/s00521-025-11208-3,Diagnosis,Convolutional neural networks
 S179,10.1186/s12859-023-05501-y,Not specified,Multiple models: no unique principal family
 S180,10.1002/aur.2595,Diagnosis,Support vector machines / regression
-S181,10.1002/cpe.7898,Screening,Multiple models: no unique principal family
+S181,10.1002/cpe.7898,Screening,Support vector machines / regression
 S182,10.1007/s10803-018-3690-y,Screening,Discriminant analysis
 S183,10.1016/j.compeleceng.2023.108720,Diagnosis,Convolutional neural networks
 S184,10.1109/tlt.2024.3409702,Monitoring/intervention,Multiple models: no unique principal family
@@ -187,9 +187,9 @@ S185,10.1007/978-981-99-8558-6_35,Diagnosis,Graph neural networks
 S186,10.1007/978-3-030-46165-2_4,Diagnosis,MLP / feedforward neural networks
 S187,10.1007/978-3-031-72069-7_6,Diagnosis,Transformers
 S188,10.1002/ar.25332,Diagnosis,Support vector machines / regression
-S189,10.1016/j.bspc.2020.101958,Diagnosis,Multiple models: no unique principal family
-S190,10.1016/j.clinph.2019.12.400,Diagnosis,Clustering
-S191,10.1007/978-3-031-45389-2_18,Diagnosis,Multiple models: no unique principal family
+S189,10.1016/j.bspc.2020.101958,Diagnosis,Decision trees / rules
+S190,10.1016/j.clinph.2019.12.400,Diagnosis,Principal family not resolved
+S191,10.1007/978-3-031-45389-2_18,Diagnosis,Principal family not resolved
 S192,10.1016/j.media.2021.101986,Diagnosis,Decision trees / rules
 S193,10.1038/s41598-025-97313-8,Not specified,Logistic regression
 S194,10.1371/journal.pone.0269637,Diagnosis,Support vector machines / regression
@@ -204,7 +204,7 @@ S202,10.1109/tnsre.2024.3361935,Screening,Recurrent neural networks
 S203,10.1111/jon.12280,Diagnosis,Support vector machines / regression
 S204,10.1016/j.compbiomed.2022.105854,Diagnosis,MLP / feedforward neural networks
 S205,10.1038/s41398-023-02662-5,Diagnosis,Principal family not resolved
-S206,10.1016/j.irbm.2024.100838,Screening,Decision trees / rules
+S206,10.1016/j.irbm.2024.100838,Screening,Principal family not resolved
 S207,10.1007/978-3-030-00928-1_73,Diagnosis,k-nearest neighbors
 S208,10.1109/tnsre.2025.3580593,Diagnosis,Convolutional neural networks
 S209,10.1038/s41598-025-09862-7,Screening,Transformers
@@ -212,12 +212,12 @@ S210,10.1109/embc48229.2022.9871130,Diagnosis,Transformers
 S211,10.1007/978-981-99-8558-6_38,Diagnosis,Graph neural networks
 S212,10.1007/s10916-023-02032-0,Diagnosis,Convolutional neural networks
 S213,10.1016/j.compbiomed.2022.105239,Diagnosis,Graph neural networks
-S214,10.1038/s41380-022-01636-1,Not specified,Other specified computational methods
+S214,10.1038/s41380-022-01636-1,Not specified,Clustering
 S215,10.1109/access.2022.3146719,Diagnosis,Support vector machines / regression
 S216,10.1016/j.isci.2024.110709,Diagnosis,Boosted-tree methods
 S217,10.2196/jmir.9496,Prescreening,Decision trees / rules
 S218,10.1007/s42979-023-02564-9,Screening,Convolutional neural networks
-S219,10.1016/j.media.2020.101662,Diagnosis,Other specified computational methods
+S219,10.1016/j.media.2020.101662,Diagnosis,Other linear / regression models
 S220,10.1016/j.medengphy.2020.07.004,Prognosis,Multiple models: no unique principal family
 S221,10.1016/j.neuroimage.2017.12.044,Diagnosis,Multiple models: no unique principal family
 S222,10.1007/978-3-030-86993-9_36,Diagnosis,Clustering
@@ -232,20 +232,20 @@ S230,10.3390/ijerph191912857,Monitoring/intervention,Convolutional neural networ
 S231,10.1186/s12859-023-05378-x,Not specified,Multiple models: no unique principal family
 S232,10.1155/2022/8134018,Diagnosis,MLP / feedforward neural networks
 S233,10.1016/j.procs.2020.01.098,Screening,Support vector machines / regression
-S234,10.1016/j.ecoenv.2025.118233,Not specified,Other specified computational methods
+S234,10.1016/j.ecoenv.2025.118233,Not specified,Principal family not resolved
 S235,10.1111/exsy.13040,Diagnosis,Convolutional neural networks
 S236,10.1038/s41598-020-61288-5,Not specified,Random forests
 S237,10.1007/s10803-021-05179-2,Screening,Decision trees / rules
 S238,10.1016/j.neuro.2018.11.015,Diagnosis,Logistic regression
-S239,10.1021/acs.jcim.5c00134,Not specified,Multiple models: no unique principal family
+S239,10.1021/acs.jcim.5c00134,Not specified,Principal family not resolved
 S240,10.1016/j.brainresbull.2025.111290,Diagnosis,Graph neural networks
 S241,10.1186/1755-8794-8-s1-s7,Diagnosis,Random forests
 S242,10.1126/scirobotics.aao6760,Monitoring/intervention,Neural networks: subtype unresolved
 S243,10.1007/s10803-018-3509-x,Prognosis,Support vector machines / regression
 S244,10.1016/j.heliyon.2024.e34245,Diagnosis,Transformers
-S245,10.1007/978-3-031-62273-1_36,Screening,k-nearest neighbors
+S245,10.1007/978-3-031-62273-1_36,Screening,Principal family not resolved
 S246,10.2196/80733,Diagnosis,Boosted-tree methods
-S247,10.1016/j.csbj.2025.09.006,Not specified,Other specified computational methods
+S247,10.1016/j.csbj.2025.09.006,Not specified,Principal family not resolved
 S248,10.2196/73440,Diagnosis,Multiple models: no unique principal family
 S249,10.2196/70589,Monitoring/intervention,Principal family not resolved
 S250,10.1016/j.cell.2025.02.025,Diagnosis,Transformers
@@ -270,7 +270,7 @@ S268,10.1002/aur.70124,Diagnosis,Multiple models: no unique principal family
 S269,10.1002/aur.70189,Monitoring/intervention,Neural networks: subtype unresolved
 S270,10.1002/ped4.70064,Not specified,Other linear / regression models
 S271,10.3390/biom16030340,Diagnosis,Boosted-tree methods
-S272,10.3390/s25247485,Monitoring/intervention,Multiple models: no unique principal family
+S272,10.3390/s25247485,Monitoring/intervention,Principal family not resolved
 S273,10.1038/s41598-025-26307-3,Monitoring/intervention,Multiple models: no unique principal family
 S274,10.3233/shti251499,Monitoring/intervention,Principal family not resolved
 S275,10.1155/hbe2/1923339,Screening,Decision trees / rules
@@ -278,7 +278,7 @@ S276,10.1002/aur.70135,Not specified,Convolutional neural networks
 S277,10.1186/s12888-025-07754-8,Not specified,Clustering
 S278,10.1109/jbhi.2025.3599643,Diagnosis,Transformers
 S279,10.1038/s41598-025-26131-9,Screening,Boosted-tree methods
-S280,10.1093/biomtc/ujag099,Not specified,Other specified computational methods
+S280,10.1093/biomtc/ujag099,Not specified,Principal family not resolved
 S281,10.31083/jin48212,Diagnosis,Logistic regression
 S282,10.1038/s41598-026-48562-8,Diagnosis,Multiple models: no unique principal family
 S283,10.1038/s41598-026-58789-0,Diagnosis,Convolutional neural networks
@@ -304,7 +304,7 @@ S302,10.1016/j.bspc.2024.106949,Screening,Multiple models: no unique principal f
 S303,10.1016/j.ijhcs.2025.103486,Monitoring/intervention,Convolutional neural networks
 S304,10.1016/j.compbiolchem.2024.108335,Diagnosis,Convolutional neural networks
 S305,10.1016/j.biopsycho.2024.108976,Diagnosis,Multiple models: no unique principal family
-S306,10.1016/j.cca.2024.120018,Screening,Logistic regression
+S306,10.1016/j.cca.2024.120018,Screening,Principal family not resolved
 S307,10.1016/j.eswa.2024.126295,Diagnosis,Convolutional neural networks
 S308,10.1016/j.eswa.2024.125399,Monitoring/intervention,Multiple models: no unique principal family
 S309,10.1016/j.jneumeth.2024.110315,Screening,Multiple models: no unique principal family
@@ -324,30 +324,30 @@ S322,10.1016/j.neunet.2025.107337,Diagnosis,Multiple models: no unique principal
 S323,10.1016/j.eswa.2025.128884,Screening,Random forests
 S324,10.1016/j.pscychresns.2025.111970,Diagnosis,Convolutional neural networks
 S325,10.1016/j.etdah.2025.100176,Monitoring/intervention,Convolutional neural networks
-S326,10.1016/j.bspc.2025.108020,Diagnosis,Multiple models: no unique principal family
+S326,10.1016/j.bspc.2025.108020,Diagnosis,Principal family not resolved
 S327,10.1016/j.neuroscience.2025.08.001,Diagnosis,Recurrent neural networks
-S328,10.1016/j.jgg.2025.07.008,Not specified,Neural networks: subtype unresolved
+S328,10.1016/j.jgg.2025.07.008,Not specified,Convolutional neural networks
 S329,10.1016/j.compbiolchem.2025.108619,Screening,Convolutional neural networks
 S330,10.1016/j.brainres.2025.149904,Diagnosis,Convolutional neural networks
 S331,10.32604/cmc.2025.067784,Screening,Boosted-tree methods
-S332,10.1016/j.mri.2025.110492,Diagnosis,Neural networks: subtype unresolved
+S332,10.1016/j.mri.2025.110492,Diagnosis,Multiple models: no unique principal family
 S333,10.1016/j.patcog.2025.112906,Screening,Convolutional neural networks
 S334,10.1016/j.ajp.2025.104798,Diagnosis,Boosted-tree methods
 S335,10.1016/j.compbiomed.2026.111719,Prognosis,Logistic regression
-S336,10.1016/j.bspc.2025.109180,Diagnosis,Neural networks: subtype unresolved
+S336,10.1016/j.bspc.2025.109180,Diagnosis,Convolutional neural networks
 S337,10.1016/j.ajp.2026.104830,Diagnosis,Convolutional neural networks
-S338,10.1016/j.ijhcs.2025.103696,Monitoring/intervention,Other specified computational methods
+S338,10.1016/j.ijhcs.2025.103696,Monitoring/intervention,Principal family not resolved
 S339,10.1016/j.procs.2026.06.363,Screening,Multiple models: no unique principal family
-S340,10.1016/j.jpsychires.2026.03.043,Prognosis,Random forests
+S340,10.1016/j.jpsychires.2026.03.043,Prognosis,Principal family not resolved
 S341,10.1016/j.bspc.2025.108976,Diagnosis,Convolutional neural networks
-S342,10.1044/2026_ajslp-25-00469,Monitoring/intervention,Neural networks: subtype unresolved
+S342,10.1044/2026_ajslp-25-00469,Monitoring/intervention,Principal family not resolved
 S343,10.1007/s00381-025-07119-2,Prognosis,Decision trees / rules
 S344,10.1007/s13246-025-01681-4,Diagnosis,Multiple models: no unique principal family
 S345,10.1007/s11517-026-03530-2,Diagnosis,Neural networks: subtype unresolved
 S346,10.1016/j.bbr.2026.116220,Diagnosis,Random forests
 S347,10.1016/j.eswa.2025.130671,Diagnosis,Other specified computational methods
 S348,10.1111/pcn.70065,Screening,Clustering
-S349,10.1002/dneu.70028,Screening,Neural networks: subtype unresolved
+S349,10.1002/dneu.70028,Screening,Principal family not resolved
 S350,10.1016/j.pscychresns.2025.112109,Diagnosis,Multiple models: no unique principal family
 S351,10.1002/ima.70326,Diagnosis,MLP / feedforward neural networks
 S352,10.1111/coin.70158,Diagnosis,Transformers
@@ -355,16 +355,16 @@ S353,10.1049/cvi2.70078,Screening,Convolutional neural networks
 S354,10.1016/j.jpsychires.2026.05.015,Diagnosis,Support vector machines / regression
 S355,10.1016/j.health.2025.100439,Screening,Convolutional neural networks
 S356,10.1096/fj.202600019r,Diagnosis,Logistic regression
-S357,10.1002/jdn.70158,Screening,Neural networks: subtype unresolved
+S357,10.1002/jdn.70158,Screening,Convolutional neural networks
 S358,10.1111/coin.70131,Diagnosis,Transformers
-S359,10.1016/j.pscychresns.2026.112251,Diagnosis,Multiple models: no unique principal family
-S360,10.1016/j.compbiomed.2025.111238,Screening,Support vector machines / regression
+S359,10.1016/j.pscychresns.2026.112251,Diagnosis,Transformers
+S360,10.1016/j.compbiomed.2025.111238,Prescreening,Support vector machines / regression
 S361,10.1002/dneu.70047,Diagnosis,Neural networks: subtype unresolved
 S362,10.1002/aur.70105,Diagnosis,Other linear / regression models
-S363,10.1016/j.pscychresns.2026.112204,Diagnosis,Neural networks: subtype unresolved
+S363,10.1016/j.pscychresns.2026.112204,Diagnosis,Convolutional neural networks
 S364,10.1002/aur.70179,Prognosis,Support vector machines / regression
 S365,10.1016/j.compbiomed.2026.111470,Not specified,Logistic regression
-S366,10.1016/j.pscychresns.2026.112230,Diagnosis,Multiple models: no unique principal family
+S366,10.1016/j.pscychresns.2026.112230,Diagnosis,Recurrent neural networks
 S367,10.1155/ahci/1316854,Screening,Convolutional neural networks
 S368,10.1016/j.procs.2026.06.483,Screening,Convolutional neural networks
 S369,10.1155/acis/6410913,Prescreening,Decision trees / rules
@@ -379,7 +379,7 @@ S377,10.1016/j.ridd.2026.105249,Monitoring/intervention,Principal family not res
 S378,10.1016/j.bpsc.2025.12.013,Not specified,Multiple models: no unique principal family
 S379,10.1016/j.array.2026.100753,Screening,Multiple models: no unique principal family
 S380,10.3791/68949,Diagnosis,Logistic regression
-S381,10.1177/02841851251333974,Diagnosis,Multiple models: no unique principal family
+S381,10.1177/02841851251333974,Diagnosis,Principal family not resolved
 S382,10.1002/dneu.70011,Diagnosis,Neural networks: subtype unresolved
 S383,10.1002/jbio.202500138,Diagnosis,Graph neural networks
 S384,10.3174/ajnr.a8939,Diagnosis,Decision trees / rules
@@ -400,12 +400,12 @@ S398,10.1007/s10495-025-02201-1,Diagnosis,k-nearest neighbors
 S399,10.1007/s42454-025-00087-7,Screening,Boosted-tree methods
 S400,10.1007/s40846-026-01044-8,Diagnosis,Logistic regression
 S401,10.1016/j.health.2024.100379,Screening,Multiple models: no unique principal family
-S402,10.1016/j.procs.2025.04.142,Diagnosis,Multiple models: no unique principal family
-S403,10.1016/j.nbd.2024.106763,Diagnosis,Other specified computational methods
-S404,10.1016/j.psychres.2025.116353,Screening,Support vector machines / regression
+S402,10.1016/j.procs.2025.04.142,Diagnosis,Principal family not resolved
+S403,10.1016/j.nbd.2024.106763,Diagnosis,Principal family not resolved
+S404,10.1016/j.psychres.2025.116353,Screening,Principal family not resolved
 S405,10.1016/j.reia.2025.202542,Diagnosis,Random forests
 S406,10.1016/j.procs.2025.04.389,Screening,Random forests
-S407,10.1016/j.procs.2025.04.671,Diagnosis,Random forests
+S407,10.1016/j.procs.2025.04.671,Diagnosis,Principal family not resolved
 S408,10.1016/j.procs.2025.10.018,Prescreening,Multiple models: no unique principal family
 S409,10.1016/j.cca.2025.120238,Diagnosis,Logistic regression
 S410,10.1109/jbhi.2025.3622540,Diagnosis,Graph neural networks

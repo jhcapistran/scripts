@@ -1,72 +1,86 @@
-"""Validate the current 421-report plots and data used by Figures 2-8."""
+"""Independently check every publication count table against Supplementary Data S1."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
 from pathlib import Path
 from collections import Counter
-import json
-import hashlib
+from xml.etree import ElementTree
+
 import pandas as pd
 from openpyxl import load_workbook
+from PIL import Image
+from generate_manuscript_figures import (
+    ROOT, SOURCE, STAGES, METHODS, SOURCES, FAMILIES, MATURITY, EVALUATED,
+    PRACTICES, REPORTING, TIMINGS, DOI_SHA256, load_data, check,
+)
 
-from generate_manuscript_figures import BASE_DIR, SOURCE, PRACTICES, profiles, load_data
-from plot_figure2_reclassified import FAMILIES, COUNTS, DOI_SHA256
+SOURCE_SHA256 = 'a40ac8f8ed233aff226eaf24a1d1254ce8884a2e9f9e5750f8dcf0fed4ba50a3'
 
-FIGURES = BASE_DIR / "figures"
-EXPECTED_PRACTICES = {
-    "External validation": 26,
-    "Multisource integration": 75,
-    "Explainability (broad)": 136,
-    "Cross-site / cross-dataset evaluation": 17,
-}
 
-def main():
-    df = load_data(SOURCE)
-    book = load_workbook(SOURCE, read_only=True, data_only=True)
-    if book.sheetnames != ['01_Search_strategies', '02_Included_reports', '03_Coding_framework']:
-        raise AssertionError('Supplement must contain the three publication sheets')
-    cols = list(next(book['02_Included_reports'].iter_rows(min_row=2, max_row=2, values_only=True)))
-    if len(cols) != 20 or cols[10] != 'Algorithm family / identification status' or cols[-1] != 'Model configuration':
-        raise AssertionError('Supplement must retain all 20 charting columns')
-    config = [r[0] for r in book['02_Included_reports'].iter_rows(min_row=3, min_col=20, max_col=20, values_only=True)]
-    if len(config) != 421 or len(set(config)) != 6:
-        raise AssertionError('Missing independent model-configuration coding')
-    practice_counts = {label: int((df[col] == "Reported").sum())
-                       for col, label in PRACTICES}
-    if practice_counts != EXPECTED_PRACTICES:
-        raise AssertionError(f"RQ3 totals: {practice_counts}")
-    chosen = profiles(df)
-    if len(chosen) != 17 or sum(n for _, n in chosen) != 275:
-        raise AssertionError("RQ3 figure 8 does not have 17 profiles / 275 reports")
-    csv = pd.read_csv(BASE_DIR / "rq1_algorithm_family_421.csv", dtype="string")
-    if csv.columns.tolist() != ["Report ID", "Algorithm family"]:
-        raise AssertionError("Unexpected classification columns")
-    if csv["Report ID"].tolist() != df["Report ID"].tolist():
-        raise AssertionError("RQ1 ID mismatch")
-    if [int((csv["Algorithm family"] == f).sum()) for f in FAMILIES] != COUNTS:
-        raise AssertionError("RQ1 totals changed")
-    if not (df["Algorithm family"].astype(str) == csv["Algorithm family"].astype(str)).all():
-        raise AssertionError("Supplement contains a non-current algorithm-family label")
-    dois = df["DOI"].astype(str).str.lower().str.strip()
-    dois = dois.str.replace(r"^https?://(dx\.)?doi\.org/", "", regex=True)
-    digest = hashlib.sha256(("\n".join(dois.tolist()) + "\n").encode()).hexdigest()
-    if digest != DOI_SHA256:
-        raise AssertionError("The DOI inventory differs from the 421-report source")
-    table = pd.read_csv(FIGURES / "Figure_02_family_stage_counts.csv")
-    if int(table["Reports"].sum()) != 421:
-        raise AssertionError("Figure 2 matrix must sum to 421")
-    observed = table.set_index(["Algorithm_family", "Primary_functional_stage"])["Reports"]
-    expected = df.groupby(["Algorithm family", "Primary functional stage"]).size()
-    for (family, stage), n in expected.items():
-        if int(observed[(family, stage)]) != int(n):
-            raise AssertionError(f"Figure 2 mismatch: {family}, {stage}")
-    for n in range(2, 9):
-        for ext in ("png", "pdf", "svg"):
-            path = FIGURES / f"Figure_{n:02d}.{ext}"
-            if not path.is_file() or not path.stat().st_size:
-                raise AssertionError(f"Missing current chart: {path}")
-    summary = json.loads((FIGURES / "summary_421.json").read_text(encoding="utf-8"))
-    if summary["N"] != 421:
-        raise AssertionError("The aggregate summary is not for 421 reports")
-    print("Verified: 421 reports, RQ1 285/95/32/9, 17 RQ3 profiles / 275 reports")
-    print("Reporting totals:", practice_counts)
+def verify(out: Path):
+    if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != SOURCE_SHA256:
+        raise AssertionError('Publication workbook fingerprint mismatch')
+    wb = load_workbook(SOURCE, read_only=True, data_only=False)
+    assert wb.sheetnames == ['01_Search_strategies','02_Included_reports','03_Coding_framework']
+    ws = wb['02_Included_reports']; ws.reset_dimensions()
+    rows = list(ws.values)
+    assert len(rows)==423 and len(rows[1])==20
+    assert rows[1][10]=='Algorithm family / identification status' and rows[1][-1]=='Model configuration'
+    assert all(not (isinstance(x,str) and x.startswith('=')) for sheet in wb for row in sheet.values for x in row)
+    wb.close()
+    df = load_data(SOURCE); summary = check(df)
+    summary.update(source_file=SOURCE.name,source_sha256=SOURCE_SHA256,doi_sha256=DOI_SHA256)
+    assert json.loads((out/'summary_421.json').read_text(encoding='utf-8')) == summary
+    stage = 'Primary functional stage'; family = 'Algorithm family'; src = 'Primary data source'; ai = 'AI category'
+    def table(file,cols,expected):
+        actual = pd.read_csv(out/file,keep_default_na=False)
+        assert actual.columns.tolist()==cols, file
+        assert not actual.duplicated().any(), file
+        assert Counter(map(tuple,actual.itertuples(index=False,name=None))) == Counter(expected), file
+    c = Counter(zip(df[family],df[stage]))
+    table('figure_02_algorithm_stage.csv',['Algorithm_family','Primary_functional_stage','Reports'],[(f,s,c[f,s]) for f in FAMILIES for s in STAGES])
+    allocation=['Report ID','DOI',stage,family]
+    table('Figure_02_report_allocation.csv',allocation,list(df[allocation].itertuples(index=False,name=None)))
+    c = Counter(zip(df[stage],df[ai],df[src]))
+    table('figure_03_method_source_stage.csv',['Stage','AI_category','Data_source','Reports'],[(s,m,d,c[s,m,d]) for s in STAGES for m in METHODS for d in SOURCES])
+    c = Counter(zip(df[stage],df['Maturity']))
+    table('figure_04_integration_stage.csv',['Stage','Maturity','Reports'],[(s,m,c[s,m]) for s in STAGES for m in MATURITY])
+    timing=[]
+    for g,col in [('Proposed only','Intended decision timing'),('Evaluated AI use','Observed decision timing')]:
+        c=Counter(df.loc[df['Maturity']==g,col]); timing.extend((g,t,c[t]) for t in TIMINGS)
+    table('figure_05_decision_timing.csv',['Maturity','Timing','Reports'],timing)
+    table('figure_06_practice_reporting.csv',['Practice','Reporting_status','Reports'],[(label,r,int((df[field]==r).sum())) for field,label in PRACTICES for r in REPORTING])
+    stage_rows=[]
+    for s in STAGES:
+        part=df[df[stage]==s]; stage_rows.extend((s,label,len(part),int((part[field]=='Reported').sum())) for field,label in PRACTICES)
+    table('figure_07_practice_by_stage.csv',['Stage','Practice','Denominator','Reported'],stage_rows)
+    # Independent profile selection and reconstruction of all 64 plotted cells.
+    groups={key:g for key,g in df.groupby([stage,src,ai]) if 'Not specified' not in key}
+    keep={key:g for key,g in groups.items() if len(g)>=8}
+    for s in STAGES[:-1]:
+        if not any(key[0]==s for key in keep):
+            choices=[key for key in groups if key[0]==s]
+            if choices:
+                best=max(choices,key=lambda key:(len(groups[key]),key[1],key[2])); keep[best]=groups[best]
+    assert (len(keep),sum(map(len,keep.values())))==(16,268)
+    table('figure_08_selected_profiles.csv',['Stage','Data_source','AI_category','Denominator','Practice','Reported'],[(s,d,m,len(part),label,int((part[field]=='Reported').sum())) for (s,d,m),part in keep.items() for field,label in PRACTICES])
+    roles=Counter(df.loc[df['Maturity'].isin(['Proposed only','Evaluated AI use']),'Functional role'])
+    table('table_03_functional_roles.csv',['Functional role','Reports'],list(roles.items()))
+    expected_files={f'Figure_{n:02}.{ext}' for n in range(2,9) for ext in ('png','pdf','svg')} | {
+        'figure_02_algorithm_stage.csv','Figure_02_report_allocation.csv','figure_03_method_source_stage.csv',
+        'figure_04_integration_stage.csv','figure_05_decision_timing.csv','figure_06_practice_reporting.csv',
+        'figure_07_practice_by_stage.csv','figure_08_selected_profiles.csv','table_03_functional_roles.csv','summary_421.json'}
+    assert {f.name for f in out.iterdir()}==expected_files, 'Unexpected or missing figure files'
+    for n in range(2,9):
+        prefix=out/f'Figure_{n:02}'
+        with Image.open(prefix.with_suffix('.png')) as img:
+            img.load(); dpi=img.info.get('dpi',(0,0)); assert img.width==4260 and all(abs(x-600)<1 for x in dpi), n
+        assert prefix.with_suffix('.pdf').read_bytes().startswith(b'%PDF-')
+        assert ElementTree.parse(prefix.with_suffix('.svg')).getroot().tag.endswith('}svg')
+    print('Verified: 421 reports, all figure tables, 489 positive RQ3 fields, 16 profiles / 268 reports; all 21 graphics present.')
 
-if __name__ == "__main__":
-    main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir',type=Path,default=ROOT/'figures')
+    verify(parser.parse_args().output_dir)

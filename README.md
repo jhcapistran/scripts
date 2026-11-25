@@ -1,49 +1,32 @@
-# Artificial intelligence and autism — 421-report manuscript figures
+# Artificial intelligence in autism spectrum disorder assessment and support
 
-All chart outputs are stored in **one directory**: [`figures/`](figures/).
-It contains Figures 2–8 in PNG, PDF and SVG, alongside CSVs with report-level
-allocations, stage counts and reporting frequencies. Figure 1 (PRISMA) is
-managed in the manuscript and is intentionally not generated here.
+Reproducible report-level analysis and publication Figures 2–8 for the scoping review of 421 bibliographic reports. The single authoritative data source is [`Supplementary_Data_S1.xlsx`](Supplementary_Data_S1.xlsx), with three worksheets: search strategies, included reports (20 fields), and operational coding definitions.
 
-## Data
+## Reproduce and verify
 
-- [`Supplementary_Data_S1_simplificado_421.xlsx`](Supplementary_Data_S1_simplificado_421.xlsx): 421 bibliographic reports S001–S421, supplied in the publication's three-sheet layout with 20 fields, including current RQ1 families, independent model configurations and RQ2/RQ3 coding.
-- [`rq1_algorithm_family_421.csv`](rq1_algorithm_family_421.csv): report-level current RQ1 family assignment (21 categories).
-
-RQ1: 285 reports have an identifiable principal family or computational method;
-95 describe multiple models without a unique principal family; 32 report neural
-networks without a specified architectural subtype; nine have no supportable
-principal family. The last three states are **not** additional algorithm families.
-
-## Rebuild
+Python 3.11 or later is required, with the **Liberation Serif** font installed (on Debian/Ubuntu: `sudo apt-get install fonts-liberation`). CPU-only; no GPU is required.
 
 ```bash
 python -m pip install -r requirements.txt
-python sync_supplement.py
 python generate_manuscript_figures.py
 python verify_figures_421.py
 ```
 
-To regenerate Figure 2 alone: `python plot_figure2_reclassified.py`.
-To generate a subset: `python generate_manuscript_figures.py --figures 2 3`.
-The compatibility entry points for RQ1, RQ2, RQ3 and all figures still use
-the same `figures/` directory. No additional results folders are generated.
+Use `python generate_manuscript_figures.py --check-only` to validate the data without plotting; `--figures 2 3 8` to regenerate selected figures. The workbook is read-only to the generator. The `figures/` directory contains PNG (600 dpi; 180.34 mm wide), vector PDF, editable SVG, the underlying tabulations and a source-linked summary. Figure 1 (PRISMA) is managed in the manuscript.
 
-The supplementary workbook incorporates 16 evidence-supported field updates
-from direct assessment of 19 original full texts. The report inventory, RQ2
-application-evidence classes and the six functional stages are unchanged.
+All figures retain the original academic serif typography and consistent palettes (viridis, YlGnBu, the original categorical colors, and Blues). Figures 2 and 8 use annotated compact matrices; Figure 3 uses six panels with a shared color scale; Figures 4–6 pair proportional bars with aligned numerical labels. No report is dropped to improve legibility. Figure 8 uses the specified profile-selection rule (at least eight reports, plus the largest fully specified profile for otherwise unrepresented functional stages).
 
-Figures 2–8 use the prior visual design, with current underlying numbers.
-The bubble matrix in Figure 2 displays 21 rows by six functional stages,
-with report counts in the circles and a divider before the three
-identification states.
+## Integrity checks
 
-The verifier checks unique report IDs and DOI fingerprint, 21 RQ1 category
-counts, the matrix total (421), methodological-practice reporting (26 external
-validation, 75 multisource integration, 136 explainability, 17 cross-site),
-17 selected RQ3 profiles (275 reports), and all exported figure formats.
-Neither the figure directory nor the counts represent clinical validation
-of the underlying AI systems.
+| Quantity | Value |
+|---|---:|
+| Included reports | 421 |
+| Algorithm-family / identification categories | 21 |
+| Research only / proposed only / evaluated AI use / not ascertainable | 306 / 95 / 18 / 2 |
+| External validation reported | 42 |
+| Multisource integration reported | 109 |
+| Explainability (broad) reported | 255 |
+| Cross-site / cross-dataset evaluation reported | 83 |
+| Selected profiles / reports represented in Figure 8 | 16 / 268 |
 
-GitHub Actions regenerates the supplement and all figures on changes to
-`master`. Python/Matplotlib processing is CPU-only; a GPU is not required.
+The four methodological indicators concern reporting, not validated clinical performance. Each uses the full relevant denominator, including nonreporting and indeterminate cases. The verifier checks the exact publication workbook fingerprint, 421 unique report identifiers and DOI inventory, every exported tabulation, and the figure formats. CI regenerates into a temporary directory and compares the count tables with the committed outputs; it does not change the source workbook or write commits.

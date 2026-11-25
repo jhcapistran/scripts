@@ -1,308 +1,285 @@
-"""Render manuscript Figures 2-8 from the current 421-report corpus.
+"""Generate publication Figures 2-8 directly from Supplementary Data S1.
 
-Current RQ1 uses the 21-category allocation CSV, with three identification
-states. All rendered figures and count tables live in figures/.
-Figure 1 (PRISMA) is outside this generator.
+The 421-report workbook is the sole source of classifications. Figure 1
+(PRISMA) is managed in the manuscript.
 """
 from __future__ import annotations
-
 import argparse
-import json
-import math
-import re
-from pathlib import Path
 from collections import Counter
-
+import hashlib
+import json
+from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
+from matplotlib import font_manager
 from matplotlib.colors import Normalize
-from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent
-SOURCE = BASE_DIR / 'Supplementary_Data_S1_simplificado_421.xlsx'
-OUTPUT = BASE_DIR / 'figures'
-FIGURES = (2, 3, 4, 5, 6, 7, 8)
-STAGES = ('Prescreening', 'Screening', 'Diagnosis', 'Prognosis', 'Monitoring/intervention', 'Not specified')
-METHODS = ('Machine Learning', 'Deep Learning', 'Hybrid', 'Not specified')
-SOURCES = (
-    'Neuroimaging', 'Structured clinical/questionnaire data',
-    'Behavioral images/video/gaze/movement', 'Physiological signals',
-    'Multiple source categories', 'Biological/omics', 'Text/language',
-    'Not specified', 'Audio/voice', 'Other biomedical/digital data',
-)
-PRACTICES = (
-    ('External validation', 'External validation'),
-    ('Multisource integration', 'Multisource integration'),
-    ('Explainability: broad', 'Explainability (broad)'),
-    ('Cross-site or cross-dataset evaluation', 'Cross-site / cross-dataset evaluation'),
-)
-REPORTING = ('Reported', 'Not reported in assessed sources', 'Not ascertainable')
-TIMINGS = ('Pre-decision', 'In-decision', 'Post-decision')
-MATURITY = ('Research only', 'Proposed only', 'Evaluated AI use', 'Not ascertainable')
-EVALUATED = {'Evaluated at point of use', 'Evaluated AI-supported intervention', 'Evaluated care-delivery platform'}
-MATURITY_COLORS = {'Research only': '#b8c0c8', 'Proposed only': '#0072b2', 'Evaluated AI use': '#d55e00', 'Not ascertainable': '#e69f00'}
-TIMING_COLORS = ('#0072b2', '#e69f00', '#009e73')
-REPORTING_COLORS = ('#2a7f7b', '#c9ced3', '#c79a3b')
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "Supplementary_Data_S1.xlsx"
+WIDTH = 7.10
+STAGES = ('Prescreening','Screening','Diagnosis','Prognosis','Monitoring/intervention','Not specified')
+METHODS = ('Machine Learning','Deep Learning','Hybrid','Not specified')
+SOURCES = ('Neuroimaging','Structured clinical/questionnaire data','Behavioral images/video/gaze/movement','Physiological signals','Multiple source categories','Biological/omics','Text/language','Not specified','Audio/voice','Other biomedical/digital data')
+PRACTICES = (('External validation','External validation'),('Multisource integration','Multisource integration'),('Explainability: broad','Explainability (broad)'),('Cross-site or cross-dataset evaluation','Cross-site / cross-dataset evaluation'))
+REPORTING = ('Reported','Not reported in assessed sources','Not ascertainable')
+TIMINGS = ('Pre-decision','In-decision','Post-decision')
+MATURITY = ('Research only','Proposed only','Evaluated AI use','Not ascertainable')
+EVALUATED = {'Evaluated at point of use','Evaluated AI-supported intervention','Evaluated care-delivery platform'}
+# Publication palette.
+MATURITY_COLORS = ('#b8c0c8','#0072b2','#d55e00','#e69f00')
+TIMING_COLORS = ('#0072b2','#e69f00','#009e73')
+REPORTING_COLORS = ('#2a7f7b','#c9ced3','#c79a3b')
+FAMILIES = ('Convolutional neural networks','Support vector machines / regression','Random forests','Transformers','Boosted-tree methods','Decision trees / rules','Logistic regression','Graph neural networks','MLP / feedforward neural networks','Clustering','Other specified computational methods','Other linear / regression models','Recurrent neural networks','k-nearest neighbors','Autoencoders','Discriminant analysis','Naive Bayes','Other specified neural architectures','Multiple models: no unique principal family','Neural networks: subtype unresolved','Principal family not resolved')
+FAMILY_LABELS = ('CNN','SVM / SVR','Random forest','Transformer','Boosted trees','Decision trees / rules','Logistic regression','GNN','MLP / feedforward NN','Clustering','Other computational methods','Other linear / regression','Recurrent neural networks','k-nearest neighbors','Autoencoders','Discriminant analysis','Naive Bayes','Other neural architectures','Multiple models; no unique family','Neural network; subtype unresolved','Principal family not resolved')
+SHORT_SRC = {'Structured clinical/questionnaire data':'Clinical/questionnaire','Behavioral images/video/gaze/movement':'Behavioral measures','Multiple source categories':'Multiple sources','Other biomedical/digital data':'Other biomedical/digital'}
+SHORT_AI = dict(zip(METHODS,('ML','DL','H','NS')))
+SHORT_STAGE = {'Monitoring/intervention':'Monitoring/int.'}
+PRACTICE_HEADERS = ('External\nvalidation','Multisource\nintegration','Explainability\n(broad)','Cross-site /\ncross-dataset')
+DOI_SHA256 = 'c0391238635a7c8e8c1a4608b1cb72d8a694b658774e326f0908d71df1055a8d'
+# Manuscript integrity checks; never used to generate labels.
+MANUSCRIPT_STAGES = (9,109,213,22,38,30)
+MANUSCRIPT_AI = (215,161,26,19)
+MANUSCRIPT_SOURCE = (101,87,66,46,42,34,15,14,9,7)
+MANUSCRIPT_FAMILY = (63,34,29,23,20,19,16,14,12,10,6,7,6,4,3,2,2,2,83,21,45)
+MANUSCRIPT_MATURITY = (306,95,18,2)
+MANUSCRIPT_REPORTING = ((42,371,8),(109,301,11),(255,165,1),(83,332,6))
+MANUSCRIPT_TIMING = ((54,30,11),(4,1,13))
 
 
-def load_data(path: Path) -> pd.DataFrame:
-    if not path.exists():
-        raise FileNotFoundError('The 421-report supplement is required: ' + str(path))
-    # Title occupies row 1 and column headings row 2.
-    df = pd.read_excel(path, sheet_name='02_Included_reports', header=1)
-    if 'Algorithm family / identification status' in df.columns:
-        df['Algorithm family'] = df['Algorithm family / identification status']
-    df = df.loc[df['Report ID'].astype(str).str.match(r'^S\d{3}$')].copy()
-    df = df.fillna('Not ascertainable')
-    if len(df) != 421:
-        raise ValueError(f'Expected 421 included reports, got {len(df)}')
-    expected = [f'S{i:03d}' for i in range(1, 422)]
-    if df['Report ID'].tolist() != expected:
-        raise ValueError('Report IDs are not the consecutive S001-S421 inventory')
-    doi = df['DOI'].astype(str).str.lower().str.strip().str.replace(r'^https?://(dx\.)?doi\.org/', '', regex=True)
-    if doi.eq('not ascertainable').any() or doi.duplicated().any():
-        raise ValueError('Missing or duplicate DOI found')
-    for field, valid in [('Primary functional stage', STAGES), ('AI category', METHODS), ('Primary data source', SOURCES)]:
-        unknown = set(df[field].astype(str)) - set(valid)
-        if unknown:
-            raise ValueError(f'Unexpected categories for {field}: {unknown}')
-    df['Maturity'] = df['Integration status'].apply(lambda s: 'Evaluated AI use' if s in EVALUATED else s)
-    if set(df['Maturity']) - set(MATURITY):
-        raise ValueError('Unexpected integration status detected')
-    expected_counts = {'Research only': 307, 'Proposed only': 95, 'Evaluated AI use': 18, 'Not ascertainable': 1}
-    if df['Maturity'].value_counts().to_dict() != expected_counts:
-        raise ValueError('Integration counts differ from updated Word: ' + str(df['Maturity'].value_counts().to_dict()))
-    for field,_ in PRACTICES:
-        unexpected = set(df[field]) - set(REPORTING)
-        if unexpected:
-            raise ValueError(f'Unexpected reporting status for {field}: {unexpected}')
+def load_data(path):
+    df = pd.read_excel(path,sheet_name='02_Included_reports',header=1)
+    df = df.loc[df['Report ID'].astype(str).str.fullmatch(r'S\d{3}')].copy()
+    if df['Report ID'].tolist() != [f'S{i:03d}' for i in range(1,422)]:
+        raise ValueError('Expected exactly S001-S421 in order.')
+    doi = df['DOI'].astype(str).str.strip().str.lower().str.replace(r'^https?://(dx\.)?doi\.org/','',regex=True)
+    if doi.duplicated().any() or hashlib.sha256(('\n'.join(doi)+'\n').encode()).hexdigest()!=DOI_SHA256:
+        raise ValueError('DOI inventory mismatch.')
+    df['Algorithm family'] = df['Algorithm family / identification status']
+    df['Maturity'] = df['Integration status'].map(lambda s: 'Evaluated AI use' if s in EVALUATED else s)
+    for field, allowed in [('Primary functional stage',STAGES),('AI category',METHODS),('Primary data source',SOURCES),('Algorithm family',FAMILIES),('Maturity',MATURITY),*[(f,REPORTING) for f,_ in PRACTICES]]:
+        if df[field].isna().any() or not set(df[field]).issubset(allowed):
+            raise ValueError(f'Unexpected or missing labels in {field}: {set(df[field])-set(allowed)}')
     return df
 
 
+def counts(df, field, order):
+    return tuple(int(df[field].eq(k).sum()) for k in order)
+
+
 def profiles(df):
-    x=df[(df['Primary functional stage']!='Not specified') & (df['Primary data source']!='Not specified') & (df['AI category']!='Not specified')]
-    counts=x.groupby(['Primary functional stage','Primary data source','AI category']).size().to_dict()
-    retained = {k:v for k,v in counts.items() if v>=8}
-    stages={k[0] for k in retained}
+    cols=['Primary functional stage','Primary data source','AI category']
+    z=df.loc[~df[cols].eq('Not specified').any(axis=1)]
+    sizes=z.groupby(cols).size().to_dict()
+    kept={k:n for k,n in sizes.items() if n>=8}
     for s in STAGES[:-1]:
-        if s not in stages:
-            choices=[(k,v) for k,v in counts.items() if k[0]==s]
-            if choices:
-                k,v=max(choices,key=lambda q:(q[1],q[0][1],q[0][2]))
-                retained[k]=v
-    # Manuscript figure layout uses stage grouping, descending profile size.
-    result=sorted(retained.items(),key=lambda q:(STAGES.index(q[0][0]),-q[1],q[0][1],q[0][2]))
-    if len(result)!=17 or sum(n for _,n in result)!=275:
-        raise ValueError(f'Figure 8 must show 17 profiles covering 275 reports, not {len(result)}/{sum(n for _,n in result)}')
-    return result
+        if not any(k[0]==s for k in kept):
+            candidates=[(k,n) for k,n in sizes.items() if k[0]==s]
+            if candidates:
+                k,n=max(candidates,key=lambda p:(p[1],p[0][1],p[0][2])); kept[k]=n
+    return sorted(kept.items(),key=lambda p:(STAGES.index(p[0][0]),-p[1],p[0][1],p[0][2]))
 
 
-def save_all(fig, directory:Path, name:str):
-    directory.mkdir(parents=True,exist_ok=True)
-    for extension in ('.png','.pdf','.svg'):
-        p=directory/(name+extension)
-        fig.savefig(p, bbox_inches='tight', dpi=350 if extension=='.png' else None)
+def timing_matrix(df):
+    a=[]
+    for group,col in [('Proposed only','Intended decision timing'),('Evaluated AI use','Observed decision timing')]:
+        sub=df[df['Maturity'].eq(group)]
+        v=counts(sub,col,TIMINGS)
+        if sum(v)!=len(sub): raise ValueError(f'Unclassified decision timing for {group}')
+        a.append(v)
+    return np.array(a,dtype=int)
+
+
+def check(df):
+    p=profiles(df)
+    d={'N':len(df),'stage_counts':dict(zip(STAGES,counts(df,'Primary functional stage',STAGES))),
+       'method_counts':dict(zip(METHODS,counts(df,'AI category',METHODS))),
+       'source_counts':dict(zip(SOURCES,counts(df,'Primary data source',SOURCES))),
+       'family_counts':dict(zip(FAMILIES,counts(df,'Algorithm family',FAMILIES))),
+       'integration_counts':dict(zip(MATURITY,counts(df,'Maturity',MATURITY))),
+       'practice_reporting':{lbl:dict(zip(REPORTING,counts(df,f,REPORTING))) for f,lbl in PRACTICES},
+       'practices_reported':{lbl:int(df[f].eq('Reported').sum()) for f,lbl in PRACTICES},
+       'selected_profiles':{'n_profiles':len(p),'reports':int(sum(n for _,n in p))},
+       'timing_counts':timing_matrix(df).tolist()}
+    tests=[('stages',tuple(d['stage_counts'].values()),MANUSCRIPT_STAGES),('AI categories',tuple(d['method_counts'].values()),MANUSCRIPT_AI),('sources',tuple(d['source_counts'].values()),MANUSCRIPT_SOURCE),('families',tuple(d['family_counts'].values()),MANUSCRIPT_FAMILY),('evidence status',tuple(d['integration_counts'].values()),MANUSCRIPT_MATURITY),('RQ3',tuple(tuple(v.values()) for v in d['practice_reporting'].values()),MANUSCRIPT_REPORTING),('timing',tuple(map(tuple,d['timing_counts'])),MANUSCRIPT_TIMING),('profiles',(len(p),sum(n for _,n in p)),(16,268))]
+    for name,got,expected in tests:
+        if got!=expected: raise ValueError(f'{name}: {got} != manuscript {expected}. Use the publication workbook.')
+    return d
+
+
+def style():
+    try: font_manager.findfont('Liberation Serif',fallback_to_default=False)
+    except ValueError as exc: raise RuntimeError('Install Liberation Serif on the system; the repository font must not be silently substituted.') from exc
+    plt.rcParams.update({'font.family':'Liberation Serif','font.size':9.0,'axes.labelsize':9.5,'xtick.labelsize':8.8,'ytick.labelsize':8.8,'pdf.fonttype':42,'svg.fonttype':'none','figure.facecolor':'white','savefig.facecolor':'white','axes.unicode_minus':False})
+
+
+def save(fig,out,n):
+    for ext in ('png','pdf','svg'):
+        fig.savefig(out/f'Figure_{n:02d}.{ext}',dpi=600 if ext=='png' else None,facecolor='white')
     plt.close(fig)
 
 
-def simplify_source(s):
-    return {'Structured clinical/questionnaire data':'Clinical/questionnaire', 'Behavioral images/video/gaze/movement':'Behavioral/gaze/movement', 'Multiple source categories':'Multiple sources', 'Physiological signals':'Physiological signals', 'Other biomedical/digital data':'Other biomedical/digital'}.get(s,s)
+def bare(ax):
+    ax.tick_params(length=0,pad=3)
+    for sp in ax.spines.values(): sp.set_visible(False)
 
 
-def simplify_stage(s):
-    return 'Monitoring/\nintervention' if s=='Monitoring/intervention' else s
+def ink(rgba):
+    # WCAG relative luminance, choose dark/white for annotated cells.
+    rgb=np.asarray(rgba[:3]); v=np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4)
+    return '#20252b' if float(v@np.array([.2126,.7152,.0722]))>.35 else 'white'
 
 
-def draw_figure2(df, out):
-    """Current report-level algorithm-family x primary stage matrix."""
-    from plot_figure2_reclassified import render, FAMILIES, COUNTS
-    mapping = pd.read_csv(BASE_DIR / 'rq1_algorithm_family_421.csv', dtype='string')
-    if mapping.columns.tolist() != ['Report ID', 'Algorithm family']:
-        raise ValueError('Unexpected family-allocation fields')
-    if len(mapping) != 421 or mapping['Report ID'].tolist() != df['Report ID'].tolist():
-        raise ValueError('Family allocation must match all 421 report IDs')
-    if set(mapping['Algorithm family']) != set(FAMILIES):
-        raise ValueError('Unexpected RQ1 algorithm family')
-    work = df.copy()
-    work['Algorithm family'] = mapping['Algorithm family'].to_numpy()
-    if [int((work['Algorithm family'] == family).sum()) for family in FAMILIES] != COUNTS:
-        raise ValueError('RQ1 family totals differ from current report-level allocation')
-    render(work, out)
+def heat(ax,m,cmap,norm,labels=None,fontsize=8.8,mask_zero=False):
+    cmap=plt.get_cmap(cmap).copy(); cmap.set_bad('#f3f5f6')
+    data=np.ma.masked_where(m==0,m) if mask_zero else m
+    im=ax.imshow(data,cmap=cmap,norm=norm,aspect='auto',interpolation='none')
+    for i,j in np.ndindex(m.shape):
+        t=labels[i,j] if labels is not None else str(int(m[i,j]))
+        c='#666c70' if mask_zero and m[i,j]==0 else ink(cmap(norm(m[i,j])))
+        ax.text(j,i,t,ha='center',va='center',fontsize=fontsize,color=c)
+    ax.set_xticks(np.arange(-.5,m.shape[1],1),minor=True); ax.set_yticks(np.arange(-.5,m.shape[0],1),minor=True)
+    ax.grid(which='minor',color='white',linewidth=.45); ax.tick_params(which='minor',length=0)
+    bare(ax);return im
+
+
+def colorbar(fig,im,rect,label,percent=False):
+    cax=fig.add_axes(rect); cb=fig.colorbar(im,cax=cax,orientation='horizontal')
+    cb.outline.set_linewidth(.4);cb.ax.tick_params(labelsize=8.5,length=2,pad=1)
+    if percent: cb.set_ticks([0,.25,.5,.75,1],labels=['0%','25%','50%','75%','100%'])
+    cb.set_label(label,labelpad=2,fontsize=8.8)
+
+
+def draw_figure2(df,out):
+    t=pd.crosstab(df['Algorithm family'],df['Primary functional stage']).reindex(index=FAMILIES,columns=STAGES,fill_value=0)
+    assert t.values.sum()==421
+    long=t.rename_axis(index='Algorithm_family',columns='Primary_functional_stage').stack().rename('Reports').reset_index()
+    long.to_csv(out/'figure_02_algorithm_stage.csv',index=False)
+    df[['Report ID','DOI','Primary functional stage','Algorithm family']].to_csv(out/'Figure_02_report_allocation.csv',index=False)
+    # Identified families ordered by descending count; identification states last.
+    order=sorted(range(18),key=lambda i:(-int(t.iloc[i].sum()),i))+list(range(18,21))
+    t=t.iloc[order];labels=[FAMILY_LABELS[i] for i in order];m=t.to_numpy()
+    fig=plt.figure(figsize=(WIDTH,4.75));ax=fig.add_axes([.355,.14,.575,.775])
+    vmax=max(10,10*int(np.ceil(m.max()/10)));im=heat(ax,m,'viridis',Normalize(0,vmax),fontsize=8.5,mask_zero=True)
+    ax.set_yticks(range(21),labels,fontsize=8.5)
+    ax.set_xticks(range(6),['Pre-\nscreening','Screening','Diagnosis','Prognosis','Monitoring/\nintervention','Not\nspecified'],fontsize=8.5);ax.xaxis.tick_top()
+    ax.axhline(17.5,color='#8795a2',linewidth=.8)
+    tx=fig.add_axes([.943,.14,.047,.775]);tx.set_ylim(20.5,-.5);tx.axis('off');tx.text(.5,1.015,'Total',transform=tx.transAxes,ha='center',va='bottom',weight='bold',fontsize=8.7)
+    for i,n in enumerate(m.sum(axis=1)):tx.text(.5,i,str(n),ha='center',va='center',weight='bold',fontsize=8.5)
+    colorbar(fig,im,[.47,.076,.37,.018],'Reports (count)');save(fig,out,2)
 
 
 def draw_figure3(df,out):
-    counter=Counter(zip(df['Primary functional stage'],df['AI category'],df['Primary data source']))
-    rows=[]
-    for s in STAGES:
-        for m in METHODS:
-            for src in SOURCES:
-                rows.append((s,m,src,counter.get((s,m,src),0)))
+    c=Counter(zip(df['Primary functional stage'],df['AI category'],df['Primary data source']))
+    rows=[(s,a,src,c[s,a,src]) for s in STAGES for a in METHODS for src in SOURCES]
     pd.DataFrame(rows,columns=['Stage','AI_category','Data_source','Reports']).to_csv(out/'figure_03_method_source_stage.csv',index=False)
-    matrix=np.array([[counter.get((s,m,src),0) for s in STAGES for m in METHODS] for src in SOURCES],dtype=float)
-    fig,ax=plt.subplots(figsize=(18.5,6.7))
-    im=ax.imshow(matrix,cmap='YlGnBu',vmin=0,aspect='auto')
-    for y in range(len(SOURCES)):
-        for x in range(len(STAGES)*len(METHODS)):
-            n=int(matrix[y,x]); ax.text(x,y,str(n),ha='center',va='center',fontsize=6.8,color='white' if n>=19 else '#525454')
-    ax.set_yticks(np.arange(len(SOURCES)),[simplify_source(x) for x in SOURCES],fontsize=9)
-    ax.set_xticks(np.arange(matrix.shape[1]),[{'Machine Learning':'Machine\nLearning','Deep Learning':'Deep\nLearning','Hybrid':'Hybrid','Not specified':'Not specified'}[m] for s in STAGES for m in METHODS],fontsize=7,rotation=65,ha='right')
-    for i,s in enumerate(STAGES):
-        ax.text(4*i+1.5,-1.05,s.replace('/','/\n') if s=='Monitoring/intervention' else s,ha='center',va='center',fontsize=9)
-        if i: ax.axvline(i*4-.5,color='white',linewidth=2)
-    ax.set_ylabel('Primary data source');ax.set_xlabel('AI category grouped by primary functional stage',labelpad=8)
-    ax.set_ylim(len(SOURCES)-.5,-1.5)
-    for sp in ax.spines.values():sp.set_visible(False)
-    fig.colorbar(im,ax=ax,shrink=.88,pad=.015,label='Reports')
-    fig.tight_layout();save_all(fig,out,'Figure_03')
+    assert sum(r[-1] for r in rows)==421
+    ms=[np.array([[c[s,a,src] for a in METHODS] for src in SOURCES]) for s in STAGES]
+    vmax=max(10,10*int(np.ceil(max(m.max() for m in ms)/10)))
+    fig=plt.figure(figsize=(WIDTH,4.95))
+    for i,(s,m) in enumerate(zip(STAGES,ms)):
+        row,col=divmod(i,3); ax=fig.add_axes([.295+col*.232,.55-row*.415,.217,.34])
+        im=heat(ax,m,'YlGnBu',Normalize(0,vmax),fontsize=8.5)
+        ax.set_xticks(range(4),[SHORT_AI[a] for a in METHODS],fontsize=8.7);ax.xaxis.tick_top()
+        ax.set_title(f'({chr(97+i)}) {SHORT_STAGE.get(s,s)} (n={m.sum()})',fontsize=9.5,weight='bold',pad=19)
+        ax.set_yticks(range(len(SOURCES)),[SHORT_SRC.get(src,src) for src in SOURCES] if col==0 else [],fontsize=8.7)
+    colorbar(fig,im,[.37,.067,.40,.019],'Reports (count)');save(fig,out,3)
 
 
-def plot_stacked(ax,labels,counts,order,colors,denominators,label_threshold=10):
-    left=np.zeros(len(labels),dtype=float)
-    for key in order:
-        vals=np.array([counts.get((label,key),0) for label in labels],dtype=float)
-        widths=np.divide(vals,denominators,out=np.zeros_like(vals),where=denominators!=0)*100
-        b=ax.barh(np.arange(len(labels)),widths,left=left,color=colors[key] if isinstance(colors,dict) else colors[list(order).index(key)],height=.55,edgecolor='white',linewidth=.65,label=key)
-        for i,rect in enumerate(b):
-            if vals[i]==0: continue
-            text=f'{int(vals[i])} ({widths[i]:.1f}%)'
-            if widths[i]>=label_threshold:
-                shade=colors[key] if isinstance(colors,dict) else colors[list(order).index(key)]
-                c='white' if shade.lower() in {'#0072b2','#d55e00','#009e73','#2a7f7b'} else '#26323b'
-                ax.text(left[i]+widths[i]/2,i,text,ha='center',va='center',fontsize=8,color=c)
-            elif widths[i]>=2:
-                ax.text(left[i]+widths[i]/2,i,str(int(vals[i])),ha='center',va='center',fontsize=8,color='#20202a')
-        left+=widths
-    ax.set_yticks(range(len(labels)),labels); ax.invert_yaxis()
-    ax.set_xlim(0,112); ax.set_xticks([0,25,50,75,100],[f'{x}%' for x in [0,25,50,75,100]])
-    ax.grid(axis='x',color='#e4e8ed',linewidth=.5); ax.set_axisbelow(True)
-    for sp in ax.spines.values():sp.set_visible(False)
+def bars_table(out,n,labels,m,colors,headers,xlabel,height,left=.27,barwidth=.34):
+    den=m.sum(axis=1);assert np.all(den>0)
+    shares=m/den[:,None]*100
+    fig=plt.figure(figsize=(WIDTH,height));bottom=.21 if n==5 else .20;top=.79 if n==5 else .82
+    ax=fig.add_axes([left,bottom,barwidth,top-bottom]);y=np.arange(len(labels));offset=np.zeros(len(labels))
+    for j,c in enumerate(colors):
+        ax.barh(y,shares[:,j],left=offset,color=c,edgecolor='white',linewidth=.45,height=.55)
+        offset+=shares[:,j]
+    ax.set_ylim(len(labels)-.5,-.5);ax.set_yticks(y,labels,fontsize=9.0);ax.set_xlim(0,100)
+    ax.set_xticks([0,25,50,75,100],['0%','25%','50%','75%','100%']);ax.set_xlabel(xlabel,labelpad=4)
+    ax.grid(axis='x',color='#e4e8ed',linewidth=.45);ax.set_axisbelow(True);bare(ax)
+    tab_left=left+barwidth+.025;tab=fig.add_axes([tab_left,bottom,.988-tab_left,top-bottom]);tab.set_xlim(-.5,m.shape[1]-.5);tab.set_ylim(len(labels)-.5,-.5);tab.axis('off')
+    for j,(name,c) in enumerate(zip(headers,colors)):
+        tab.text(j,1.065,name,transform=tab.get_xaxis_transform(),ha='center',va='bottom',weight='bold',fontsize=8.7,linespacing=1.05)
+        tab.plot([j-.37,j+.37],[1.027,1.027],transform=tab.get_xaxis_transform(),color=c,lw=1.25,clip_on=False)
+        for i in range(len(labels)):
+            tab.text(j,i,f'{m[i,j]} ({shares[i,j]:.1f}%)',ha='center',va='center',fontsize=8.7,color='#656b70' if m[i,j]==0 else '#20252b')
+    for i in range(1,len(labels)):tab.axhline(i-.5,color='#e5e7eb',lw=.4)
+    save(fig,out,n)
 
 
 def draw_figure4(df,out):
-    counts=Counter(zip(df['Primary functional stage'],df['Maturity']))
-    stages=list(STAGES)
-    pd.DataFrame([(s,m,counts.get((s,m),0)) for s in STAGES for m in MATURITY],columns=['Stage','Maturity','Reports']).to_csv(out/'figure_04_integration_stage.csv',index=False)
-    totals=np.array([sum(counts.get((s,m),0) for m in MATURITY) for s in stages],dtype=float)
-    fig,ax=plt.subplots(figsize=(10.8,6))
-    labels=[f'{simplify_stage(s).replace(chr(10)," ")} (n={int(n)})' for s,n in zip(stages,totals)]
-    plot_stacked(ax,labels,{(labels[i],m):counts.get((s,m),0) for i,s in enumerate(stages) for m in MATURITY},MATURITY,MATURITY_COLORS,totals)
-    ax.legend(loc='upper left',bbox_to_anchor=(0,1.2),frameon=False,ncol=2,fontsize=9)
-    ax.set_xlabel('Within-stage proportion (%)');fig.tight_layout();save_all(fig,out,'Figure_04')
+    m=pd.crosstab(df['Primary functional stage'],df['Maturity']).reindex(index=STAGES,columns=MATURITY,fill_value=0).to_numpy()
+    assert m.sum()==421
+    pd.DataFrame([(s,a,int(m[i,j])) for i,s in enumerate(STAGES) for j,a in enumerate(MATURITY)],columns=['Stage','Maturity','Reports']).to_csv(out/'figure_04_integration_stage.csv',index=False)
+    labels=[f'{s.replace("/","/"+chr(10))} (n={m[i].sum()})' for i,s in enumerate(STAGES)]
+    bars_table(out,4,labels,m,MATURITY_COLORS,['Research\nonly','Proposed\nonly','Evaluated\nAI use','Not\nascertainable'],'Within-stage proportion (%)',3.0,left=.265,barwidth=.31)
 
 
 def draw_figure5(df,out):
-    sub=df.loc[df['Maturity'].isin(('Proposed only','Evaluated AI use'))]
-    groups=['Proposed only','Evaluated AI use']
-    counts=Counter()
-    for _,r in sub.iterrows():
-        status=r['Maturity'];col='Intended decision timing' if status=='Proposed only' else 'Observed decision timing'
-        counts[(status,str(r[col]))]+=1
-    if counts.get(('Proposed only','Not ascertainable'),0) or counts.get(('Evaluated AI use','Not ascertainable'),0):
-        raise ValueError('Unexpected missing timing; Figure 5 denominators require 95 and 18 classified')
-    vals=[sum(counts.get((g,t),0) for t in TIMINGS) for g in groups]
-    if vals!=[95,18]:raise ValueError('Figure 5 expected n=95 and n=18, got '+str(vals))
-    pd.DataFrame([(g,t,counts.get((g,t),0)) for g in groups for t in TIMINGS],columns=['Maturity','Timing','Reports']).to_csv(out/'figure_05_decision_timing.csv',index=False)
-    fig,ax=plt.subplots(figsize=(10.6,3.4))
-    lbl=[f'{g} (n={n})' for g,n in zip(groups,vals)]
-    c={(lbl[i],t):counts.get((g,t),0) for i,g in enumerate(groups) for t in TIMINGS}
-    plot_stacked(ax,lbl,c,TIMINGS,TIMING_COLORS,np.array(vals),label_threshold=9)
-    ax.legend(loc='upper left',bbox_to_anchor=(0,1.38),frameon=False,ncol=3,fontsize=9)
-    ax.set_xlabel('Within-group proportion (%)');fig.tight_layout();save_all(fig,out,'Figure_05')
+    m=timing_matrix(df);groups=('Proposed only','Evaluated AI use')
+    pd.DataFrame([(g,t,int(m[i,j])) for i,g in enumerate(groups) for j,t in enumerate(TIMINGS)],columns=['Maturity','Timing','Reports']).to_csv(out/'figure_05_decision_timing.csv',index=False)
+    bars_table(out,5,[f'{g} (n={m[i].sum()})' for i,g in enumerate(groups)],m,TIMING_COLORS,['Pre-\ndecision','In-\ndecision','Post-\ndecision'],'Within-group proportion (%)',1.85,left=.255,barwidth=.35)
 
 
 def draw_figure6(df,out):
-    n=len(df)
-    counts={(lbl,s):int((df[field]==s).sum()) for field,lbl in PRACTICES for s in REPORTING}
-    pd.DataFrame([(lbl,s,counts[(lbl,s)]) for field,lbl in PRACTICES for s in REPORTING],columns=['Practice','Reporting_status','Reports']).to_csv(out/'figure_06_practice_reporting.csv',index=False)
-    labels=[lbl for _,lbl in PRACTICES]
-    fig,ax=plt.subplots(figsize=(11.4,4.5))
-    plot_stacked(ax,labels,counts,REPORTING,REPORTING_COLORS,np.array([n]*len(labels)),label_threshold=9)
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,-.45),frameon=False,ncol=3,fontsize=8.5)
-    ax.set_xlabel(f'Share of reports (N={n})');fig.tight_layout();save_all(fig,out,'Figure_06')
+    m=np.array([counts(df,f,REPORTING) for f,_ in PRACTICES]);assert (m.sum(1)==421).all()
+    pd.DataFrame([(l,s,int(m[i,j])) for i,(_,l) in enumerate(PRACTICES) for j,s in enumerate(REPORTING)],columns=['Practice','Reporting_status','Reports']).to_csv(out/'figure_06_practice_reporting.csv',index=False)
+    labels=['External validation','Multisource integration','Explainability (broad)','Cross-site / cross-dataset\nevaluation']
+    bars_table(out,6,labels,m,REPORTING_COLORS,['Reported','Not reported\nin assessed\nsources','Not\nascertainable'],'Share of reports (N=421)',2.65,left=.285,barwidth=.335)
 
 
 def draw_figure7(df,out):
-    rows=[]
-    for s in STAGES:
-        subset=df[df['Primary functional stage']==s]
-        for col,lbl in PRACTICES:
-            rows.append((s,lbl,len(subset),int((subset[col]=='Reported').sum())))
-    pd.DataFrame(rows,columns=['Stage','Practice','Denominator','Reported']).to_csv(out/'figure_07_practice_by_stage.csv',index=False)
-    rates=np.array([[n/den if den else 0 for _,l,den,n in rows if l==lbl] for _,lbl in PRACTICES]).T
-    fig,ax=plt.subplots(figsize=(10.8,5.4))
-    im=ax.imshow(rates,cmap='Blues',vmin=0,vmax=1,aspect='auto')
-    for i,s in enumerate(STAGES):
-        for j,(_,lbl) in enumerate(PRACTICES):
-            _,_,den,n=rows[i*len(PRACTICES)+j]
-            ax.text(j,i,f'{n}/{den}',ha='center',va='center',fontsize=10,color='white' if rates[i,j]>.55 else '#273849')
-    ax.set_xticks(range(4),['External\nvalidation','Multisource\nintegration','Explainability\n(broad)','Cross-site /\ncross-dataset\nevaluation'],fontsize=10)
-    ax.xaxis.tick_top();ax.set_yticks(range(6),[f'{simplify_stage(s).replace(chr(10)," ")} (n={len(df[df["Primary functional stage"]==s])})' for s in STAGES],fontsize=10)
-    for sp in ax.spines.values():sp.set_visible(False)
-    cb=fig.colorbar(im,ax=ax,orientation='horizontal',fraction=.07,pad=.15)
-    cb.set_label('Reports documenting the practice (%)');cb.set_ticks([0,.25,.5,.75,1]);cb.set_ticklabels(['0%','25%','50%','75%','100%'])
-    fig.tight_layout();save_all(fig,out,'Figure_07')
+    den=np.array(counts(df,'Primary functional stage',STAGES));m=np.array([[df.loc[df['Primary functional stage'].eq(s),f].eq('Reported').sum() for f,_ in PRACTICES] for s in STAGES],dtype=int)
+    assert tuple(m.sum(axis=0))==tuple(int(df[f].eq('Reported').sum()) for f,_ in PRACTICES)
+    pd.DataFrame([(s,l,int(den[i]),int(m[i,j])) for i,s in enumerate(STAGES) for j,(_,l) in enumerate(PRACTICES)],columns=['Stage','Practice','Denominator','Reported']).to_csv(out/'figure_07_practice_by_stage.csv',index=False)
+    labels=np.array([[f'{n}/{d}' for n in row] for row,d in zip(m,den)])
+    fig=plt.figure(figsize=(WIDTH,2.8));ax=fig.add_axes([.29,.26,.69,.58]);im=heat(ax,m/den[:,None],'Blues',Normalize(0,1),labels,fontsize=9.5)
+    ax.set_xticks(range(4),PRACTICE_HEADERS,fontsize=9.0);ax.xaxis.tick_top()
+    ax.set_yticks(range(6),[f'{SHORT_STAGE.get(s,s)} (n={d})' for s,d in zip(STAGES,den)],fontsize=9.4)
+    colorbar(fig,im,[.37,.115,.45,.028],'Reports documenting the practice (%)',True);save(fig,out,7)
 
 
 def draw_figure8(df,out):
-    ps=profiles(df)
-    result=[]
-    for (s,source,cat),den in ps:
-        subset=df[(df['Primary functional stage']==s)&(df['Primary data source']==source)&(df['AI category']==cat)]
-        for field,label in PRACTICES:
-            result.append({'Stage':s,'Data_source':source,'AI_category':cat,'Denominator':den,'Practice':label,'Reported':int((subset[field]=='Reported').sum())})
-    pd.DataFrame(result).to_csv(out/'figure_08_selected_profiles.csv',index=False)
-    matrix=np.array([[row['Reported']/row['Denominator'] for row in result[i*4:i*4+4]] for i in range(len(ps))])
-    fig,ax=plt.subplots(figsize=(10.5,11.0))
-    im=ax.imshow(matrix,cmap='Blues',vmin=0,vmax=1,aspect='auto')
-    labels=[]
-    short={'Machine Learning':'ML','Deep Learning':'DL','Hybrid':'Hybrid'}
-    for ((s,source,cat),den) in ps:
-        st=s if s in ('Prescreening','Screening','Diagnosis','Prognosis') else s.replace('/','/')
-        labels.append(f'{st}: {simplify_source(source)} - {short.get(cat,cat)} (n={den})')
-    ax.set_yticks(range(len(ps)),labels,fontsize=8)
-    ax.set_xticks(range(4),['External\nvalidation','Multisource\nintegration','Explainability\n(broad)','Cross-site /\ncross-dataset\nevaluation'],fontsize=10)
-    ax.xaxis.tick_top()
-    for i in range(len(ps)):
-        for j in range(4):
-            r=result[i*4+j]; ax.text(j,i,f'{r["Reported"]}/{r["Denominator"]}',ha='center',va='center',fontsize=8,color='white' if matrix[i,j]>.57 else '#34404c')
-    for i in range(1,len(ps)):
-        if ps[i][0][0]!=ps[i-1][0][0]:ax.axhline(i-.5,color='white',linewidth=2)
-    for sp in ax.spines.values():sp.set_visible(False)
-    cb=fig.colorbar(im,ax=ax,orientation='horizontal',fraction=.06,pad=.07)
-    cb.set_ticks([0,.25,.5,.75,1]);cb.set_ticklabels(['0%','25%','50%','75%','100%']);cb.set_label('Reports documenting the practice (%)')
-    fig.tight_layout();save_all(fig,out,'Figure_08')
-
-
-def figure_table(df,out):
-    subset=df[df['Maturity'].isin(['Proposed only','Evaluated AI use'])]
-    roles=subset.groupby('Functional role').size().sort_values(ascending=False).rename('Reports')
-    roles.to_csv(out/'table_03_functional_roles.csv',header=True)
-    return {'N':len(df), 'stage_counts':df['Primary functional stage'].value_counts().to_dict(), 'method_counts':df['AI category'].value_counts().to_dict(),'integration_counts':df['Maturity'].value_counts().to_dict(),'evaluated_subcategories':df.loc[df['Maturity']=='Evaluated AI use','Integration status'].value_counts().to_dict(),'practices_reported':{lbl:int((df[f]=='Reported').sum()) for f,lbl in PRACTICES},'selected_profiles':{'n_profiles':len(profiles(df)),'reports':sum(n for _,n in profiles(df))},'proposed_evaluated_n':int(len(subset))}
+    ps=profiles(df);rows=[];m=[];den=[]
+    for (s,src,a),n in ps:
+        sub=df[df['Primary functional stage'].eq(s)&df['Primary data source'].eq(src)&df['AI category'].eq(a)]
+        r=[int(sub[f].eq('Reported').sum()) for f,_ in PRACTICES];m.append(r);den.append(n)
+        rows.extend([(s,src,a,n,l,k) for (_,l),k in zip(PRACTICES,r)])
+    pd.DataFrame(rows,columns=['Stage','Data_source','AI_category','Denominator','Practice','Reported']).to_csv(out/'figure_08_selected_profiles.csv',index=False)
+    m=np.array(m);den=np.array(den);labels=np.array([[f'{n}/{d}' for n in row] for row,d in zip(m,den)])
+    h=max(4.35,len(ps)*.215+.9);fig=plt.figure(figsize=(WIDTH,h));bottom=.15;top=.88
+    ax=fig.add_axes([.495,bottom,.485,top-bottom]);im=heat(ax,m/den[:,None],'Blues',Normalize(0,1),labels,fontsize=8.9)
+    ax.set_xticks(range(4),PRACTICE_HEADERS,fontsize=8.8);ax.xaxis.tick_top();ax.set_yticks([])
+    left=fig.add_axes([.018,bottom,.468,top-bottom]);left.set_xlim(0,1);left.set_ylim(len(ps)-.5,-.5);left.axis('off')
+    left.text(0,1.018,'Functional stage',transform=left.transAxes,ha='left',va='bottom',weight='bold',fontsize=9)
+    left.text(.40,1.018,'Data source - AI category',transform=left.transAxes,ha='left',va='bottom',weight='bold',fontsize=9)
+    prev=None
+    for i,((s,src,a),d) in enumerate(ps):
+        if s!=prev:
+            if i:left.axhline(i-.5,color='#a0adb8',lw=.65);ax.axhline(i-.5,color='#a0adb8',lw=.65)
+            left.text(0,i,SHORT_STAGE.get(s,s),ha='left',va='center',weight='bold',fontsize=8.9);prev=s
+        left.text(.40,i,f'{SHORT_SRC.get(src,src)} - {SHORT_AI[a]}',ha='left',va='center',fontsize=8.9)
+    colorbar(fig,im,[.40,.077,.42,.02],'Reports documenting the practice (%)',True);save(fig,out,8)
 
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--input',type=Path,default=SOURCE,help='421-report Supplementary Data S1 (.xlsx)')
-    p.add_argument('--output-dir',type=Path,default=OUTPUT,help='Single directory for manuscript Figures 2-8')
-    p.add_argument('--figures',nargs='*',type=int,default=list(FIGURES),help='Subset from Figures 2..8')
-    p.add_argument('--check-only',action='store_true',help='Validate source and print counts without rendering')
-    a=p.parse_args(argv)
-    df=load_data(a.input)
-    if not a.check_only: a.output_dir.mkdir(parents=True,exist_ok=True)
-    summary=figure_table(df,a.output_dir) if not a.check_only else {'N':len(df),'stages':df['Primary functional stage'].value_counts().to_dict(),'maturity':df['Maturity'].value_counts().to_dict(),'profile_count':len(profiles(df))}
-    if a.check_only:
-        print(json.dumps(summary,indent=2,ensure_ascii=False));return
-    a.output_dir.mkdir(parents=True,exist_ok=True)
-    methods={2:draw_figure2,3:draw_figure3,4:draw_figure4,5:draw_figure5,6:draw_figure6,7:draw_figure7,8:draw_figure8}
-    for num in a.figures:
-        if num not in methods:raise ValueError(f'Unsupported Figure {num}: only Figures 2-8')
-        methods[num](df,a.output_dir)
-        print(f'Figure {num} rendered from {len(df)} reports')
-    (a.output_dir/'summary_421.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
-    print('Completed. PRISMA/Figure 1 intentionally untouched.')
+    p.add_argument('--input',type=Path,default=SOURCE,help='Publication workbook (default: Supplementary_Data_S1.xlsx).')
+    p.add_argument('--output-dir',type=Path,default=ROOT/'figures')
+    p.add_argument('--figures',nargs='+',type=int,choices=range(2,9),default=list(range(2,9)))
+    p.add_argument('--check-only',action='store_true')
+    a=p.parse_args(argv);df=load_data(a.input);summary=check(df)
+    summary['source_file']=a.input.name;summary['source_sha256']=hashlib.sha256(a.input.read_bytes()).hexdigest();summary['doi_sha256']=DOI_SHA256
+    print(json.dumps(summary,indent=2));
+    if a.check_only:return
+    style();a.output_dir.mkdir(parents=True,exist_ok=True)
+    draws={2:draw_figure2,3:draw_figure3,4:draw_figure4,5:draw_figure5,6:draw_figure6,7:draw_figure7,8:draw_figure8}
+    for n in a.figures:draws[n](df,a.output_dir)
+    subset=df[df['Maturity'].isin(['Proposed only','Evaluated AI use'])]
+    subset.groupby('Functional role').size().sort_values(ascending=False).rename('Reports').to_csv(a.output_dir/'table_03_functional_roles.csv')
+    (a.output_dir/'summary_421.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+    print('Figures 2-8 and counts generated from the publication workbook.')
 
 if __name__=='__main__':main()
