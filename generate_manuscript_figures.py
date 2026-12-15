@@ -27,10 +27,10 @@ SOURCES = ('Neuroimaging','Structured clinical/questionnaire data','Behavioral i
 PRACTICES = (('External validation','External validation'),('Multisource integration','Multisource integration'),('Explainability','Explainability (broad)'),('Cross-site or cross-dataset evaluation','Cross-site / cross-dataset evaluation'))
 REPORTING = ('Reported','Not reported in assessed sources','Not ascertainable')
 TIMINGS = ('Pre-decision','In-decision','Post-decision')
-MATURITY = ('Research only','Proposed only','Evaluated AI use','Not ascertainable')
+MATURITY = ('Research only','Proposed only','Evaluated AI use')
 EVALUATED = {'Evaluated at point of use','Evaluated AI-supported intervention','Evaluated care-delivery platform'}
 # Publication palette.
-MATURITY_COLORS = ('#b8c0c8','#0072b2','#d55e00','#e69f00')
+MATURITY_COLORS = ('#b8c0c8','#0072b2','#d55e00')
 TIMING_COLORS = ('#0072b2','#e69f00','#009e73')
 REPORTING_COLORS = ('#2a7f7b','#c9ced3','#c79a3b')
 FAMILIES = ('Convolutional neural networks','Support vector machines / regression','Random forests','Transformers','Boosted-tree methods','Decision trees / rules','Logistic regression','Graph neural networks','MLP / feedforward neural networks','Clustering','Other specified computational methods','Other linear / regression models','Recurrent neural networks','k-nearest neighbors','Autoencoders','Discriminant analysis','Naive Bayes','Other specified neural architectures','Multiple models: no unique principal family','Neural networks: subtype unresolved','Principal family not resolved')
@@ -45,7 +45,7 @@ MANUSCRIPT_STAGES = (9,109,212,22,38,29)
 MANUSCRIPT_AI = (213,161,26,19)
 MANUSCRIPT_SOURCE = (100,87,66,46,42,33,15,14,9,7)
 MANUSCRIPT_FAMILY = (63,34,29,23,20,19,15,14,12,9,6,7,6,4,3,2,2,2,83,21,45)
-MANUSCRIPT_MATURITY = (304,98,17,0)
+MANUSCRIPT_MATURITY = (304,98,17)
 MANUSCRIPT_REPORTING = ((41,371,7),(107,301,11),(248,170,1),(84,329,6))
 MANUSCRIPT_TIMING = ((55,30,13),(3,1,13))
 
@@ -218,7 +218,7 @@ def draw_figure4(df,out):
     assert m.sum()==N_REPORTS
     pd.DataFrame([(s,a,int(m[i,j])) for i,s in enumerate(STAGES) for j,a in enumerate(MATURITY)],columns=['Stage','Maturity','Reports']).to_csv(out/'figure_04_integration_stage.csv',index=False)
     labels=[f'{s.replace("/","/"+chr(10))} (n={m[i].sum()})' for i,s in enumerate(STAGES)]
-    bars_table(out,4,labels,m,MATURITY_COLORS,['Research\nonly','Proposed\nonly','Evaluated\nAI use','Not\nascertainable'],'Within-stage proportion (%)',3.0,left=.265,barwidth=.31)
+    bars_table(out,4,labels,m,MATURITY_COLORS,['Research\nonly','Proposed\nonly','Evaluated\nAI use'],'Within-stage proportion (%)',3.0,left=.265,barwidth=.31)
 
 
 def draw_figure5(df,out):

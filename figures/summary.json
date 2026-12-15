@@ -52,8 +52,7 @@
   "integration_counts": {
     "Research only": 304,
     "Proposed only": 98,
-    "Evaluated AI use": 17,
-    "Not ascertainable": 0
+    "Evaluated AI use": 17
   },
   "practice_reporting": {
     "External validation": {

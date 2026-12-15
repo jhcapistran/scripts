@@ -22,7 +22,7 @@ All figures retain the original academic serif typography and consistent palette
 |---|---:|
 | Included reports | 419 |
 | Algorithm-family / identification categories | 21 |
-| Research only / proposed only / evaluated AI use / not ascertainable | 304 / 98 / 17 / 0 |
+| Research only / proposed only / evaluated AI use | 304 / 98 / 17 |
 | External validation reported | 41 |
 | Multisource integration reported | 107 |
 | Explainability (broad) reported | 248 |
