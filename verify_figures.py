@@ -15,7 +15,7 @@ from generate_manuscript_figures import (
     PRACTICES, REPORTING, TIMINGS, DOI_SHA256, N_REPORTS, load_data, check,
 )
 
-SOURCE_SHA256 = '2b04aea27f6eb82a3e20acda2ee7f60af98b7509dfe9c9c47d7a547e2a44d57b'
+SOURCE_SHA256 = 'aafd28411109371f93b5eb5a09f1f8d5cd99bbf8eb4d40a0045c0080c56e29a3'
 
 
 def verify(out: Path):
