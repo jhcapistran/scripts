@@ -6,11 +6,11 @@ Prescreening,Cross-site / cross-dataset evaluation,9,0
 Screening,External validation,109,9
 Screening,Multisource integration,109,21
 Screening,Explainability (broad),109,57
-Screening,Cross-site / cross-dataset evaluation,109,22
-Diagnosis,External validation,213,27
-Diagnosis,Multisource integration,213,49
-Diagnosis,Explainability (broad),213,143
-Diagnosis,Cross-site / cross-dataset evaluation,213,48
+Screening,Cross-site / cross-dataset evaluation,109,24
+Diagnosis,External validation,212,27
+Diagnosis,Multisource integration,212,48
+Diagnosis,Explainability (broad),212,137
+Diagnosis,Cross-site / cross-dataset evaluation,212,47
 Prognosis,External validation,22,0
 Prognosis,Multisource integration,22,12
 Prognosis,Explainability (broad),22,16
@@ -19,7 +19,7 @@ Monitoring/intervention,External validation,38,1
 Monitoring/intervention,Multisource integration,38,11
 Monitoring/intervention,Explainability (broad),38,10
 Monitoring/intervention,Cross-site / cross-dataset evaluation,38,5
-Not specified,External validation,30,5
-Not specified,Multisource integration,30,15
-Not specified,Explainability (broad),30,20
-Not specified,Cross-site / cross-dataset evaluation,30,7
+Not specified,External validation,29,4
+Not specified,Multisource integration,29,14
+Not specified,Explainability (broad),29,19
+Not specified,Cross-site / cross-dataset evaluation,29,7

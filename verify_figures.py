@@ -12,10 +12,10 @@ from openpyxl import load_workbook
 from PIL import Image
 from generate_manuscript_figures import (
     ROOT, SOURCE, STAGES, METHODS, SOURCES, FAMILIES, MATURITY, EVALUATED,
-    PRACTICES, REPORTING, TIMINGS, DOI_SHA256, load_data, check,
+    PRACTICES, REPORTING, TIMINGS, DOI_SHA256, N_REPORTS, load_data, check,
 )
 
-SOURCE_SHA256 = 'a40ac8f8ed233aff226eaf24a1d1254ce8884a2e9f9e5750f8dcf0fed4ba50a3'
+SOURCE_SHA256 = '378613fff313401e9cc9d10cf65cf29fb302f4e7da83d71603be92db863910d6'
 
 
 def verify(out: Path):
@@ -25,13 +25,13 @@ def verify(out: Path):
     assert wb.sheetnames == ['01_Search_strategies','02_Included_reports','03_Coding_framework']
     ws = wb['02_Included_reports']; ws.reset_dimensions()
     rows = list(ws.values)
-    assert len(rows)==423 and len(rows[1])==20
-    assert rows[1][10]=='Algorithm family / identification status' and rows[1][-1]=='Model configuration'
+    assert len(rows)==N_REPORTS+2 and len(rows[1])==19
+    assert rows[1][10]=='Algorithm family / identification status' and rows[1][11]=='Application-evidence status' and rows[1][-1]=='Model configuration'
     assert all(not (isinstance(x,str) and x.startswith('=')) for sheet in wb for row in sheet.values for x in row)
     wb.close()
     df = load_data(SOURCE); summary = check(df)
     summary.update(source_file=SOURCE.name,source_sha256=SOURCE_SHA256,doi_sha256=DOI_SHA256)
-    assert json.loads((out/'summary_421.json').read_text(encoding='utf-8')) == summary
+    assert json.loads((out/'summary.json').read_text(encoding='utf-8')) == summary
     stage = 'Primary functional stage'; family = 'Algorithm family'; src = 'Primary data source'; ai = 'AI category'
     def table(file,cols,expected):
         actual = pd.read_csv(out/file,keep_default_na=False)
@@ -63,14 +63,14 @@ def verify(out: Path):
             choices=[key for key in groups if key[0]==s]
             if choices:
                 best=max(choices,key=lambda key:(len(groups[key]),key[1],key[2])); keep[best]=groups[best]
-    assert (len(keep),sum(map(len,keep.values())))==(16,268)
+    assert (len(keep),sum(map(len,keep.values())))==(16,267)
     table('figure_08_selected_profiles.csv',['Stage','Data_source','AI_category','Denominator','Practice','Reported'],[(s,d,m,len(part),label,int((part[field]=='Reported').sum())) for (s,d,m),part in keep.items() for field,label in PRACTICES])
     roles=Counter(df.loc[df['Maturity'].isin(['Proposed only','Evaluated AI use']),'Functional role'])
     table('table_03_functional_roles.csv',['Functional role','Reports'],list(roles.items()))
     expected_files={f'Figure_{n:02}.{ext}' for n in range(2,9) for ext in ('png','pdf','svg')} | {
         'figure_02_algorithm_stage.csv','Figure_02_report_allocation.csv','figure_03_method_source_stage.csv',
         'figure_04_integration_stage.csv','figure_05_decision_timing.csv','figure_06_practice_reporting.csv',
-        'figure_07_practice_by_stage.csv','figure_08_selected_profiles.csv','table_03_functional_roles.csv','summary_421.json'}
+        'figure_07_practice_by_stage.csv','figure_08_selected_profiles.csv','table_03_functional_roles.csv','summary.json'}
     assert {f.name for f in out.iterdir()}==expected_files, 'Unexpected or missing figure files'
     for n in range(2,9):
         prefix=out/f'Figure_{n:02}'
@@ -78,7 +78,7 @@ def verify(out: Path):
             img.load(); dpi=img.info.get('dpi',(0,0)); assert img.width==4260 and all(abs(x-600)<1 for x in dpi), n
         assert prefix.with_suffix('.pdf').read_bytes().startswith(b'%PDF-')
         assert ElementTree.parse(prefix.with_suffix('.svg')).getroot().tag.endswith('}svg')
-    print('Verified: 421 reports, all figure tables, 489 positive RQ3 fields, 16 profiles / 268 reports; all 21 graphics present.')
+    print(f'Verified: {N_REPORTS} reports, all figure tables, 480 positive RQ3 fields, 16 profiles / 267 reports; all 21 graphics present.')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

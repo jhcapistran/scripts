@@ -3,15 +3,15 @@ Prescreening,Structured clinical/questionnaire data,Machine Learning,4,External 
 Prescreening,Structured clinical/questionnaire data,Machine Learning,4,Multisource integration,0
 Prescreening,Structured clinical/questionnaire data,Machine Learning,4,Explainability (broad),4
 Prescreening,Structured clinical/questionnaire data,Machine Learning,4,Cross-site / cross-dataset evaluation,0
-Screening,Structured clinical/questionnaire data,Machine Learning,36,External validation,5
+Screening,Structured clinical/questionnaire data,Machine Learning,36,External validation,6
 Screening,Structured clinical/questionnaire data,Machine Learning,36,Multisource integration,4
 Screening,Structured clinical/questionnaire data,Machine Learning,36,Explainability (broad),23
-Screening,Structured clinical/questionnaire data,Machine Learning,36,Cross-site / cross-dataset evaluation,9
+Screening,Structured clinical/questionnaire data,Machine Learning,36,Cross-site / cross-dataset evaluation,11
 Screening,Behavioral images/video/gaze/movement,Deep Learning,17,External validation,1
 Screening,Behavioral images/video/gaze/movement,Deep Learning,17,Multisource integration,0
 Screening,Behavioral images/video/gaze/movement,Deep Learning,17,Explainability (broad),7
 Screening,Behavioral images/video/gaze/movement,Deep Learning,17,Cross-site / cross-dataset evaluation,3
-Screening,Behavioral images/video/gaze/movement,Machine Learning,12,External validation,2
+Screening,Behavioral images/video/gaze/movement,Machine Learning,12,External validation,1
 Screening,Behavioral images/video/gaze/movement,Machine Learning,12,Multisource integration,5
 Screening,Behavioral images/video/gaze/movement,Machine Learning,12,Explainability (broad),6
 Screening,Behavioral images/video/gaze/movement,Machine Learning,12,Cross-site / cross-dataset evaluation,0
@@ -19,33 +19,33 @@ Screening,Structured clinical/questionnaire data,Deep Learning,11,External valid
 Screening,Structured clinical/questionnaire data,Deep Learning,11,Multisource integration,2
 Screening,Structured clinical/questionnaire data,Deep Learning,11,Explainability (broad),5
 Screening,Structured clinical/questionnaire data,Deep Learning,11,Cross-site / cross-dataset evaluation,4
-Diagnosis,Neuroimaging,Deep Learning,49,External validation,10
+Diagnosis,Neuroimaging,Deep Learning,49,External validation,11
 Diagnosis,Neuroimaging,Deep Learning,49,Multisource integration,5
 Diagnosis,Neuroimaging,Deep Learning,49,Explainability (broad),24
-Diagnosis,Neuroimaging,Deep Learning,49,Cross-site / cross-dataset evaluation,16
+Diagnosis,Neuroimaging,Deep Learning,49,Cross-site / cross-dataset evaluation,15
 Diagnosis,Neuroimaging,Machine Learning,34,External validation,2
 Diagnosis,Neuroimaging,Machine Learning,34,Multisource integration,3
-Diagnosis,Neuroimaging,Machine Learning,34,Explainability (broad),31
+Diagnosis,Neuroimaging,Machine Learning,34,Explainability (broad),29
 Diagnosis,Neuroimaging,Machine Learning,34,Cross-site / cross-dataset evaluation,10
-Diagnosis,Biological/omics,Machine Learning,19,External validation,2
-Diagnosis,Biological/omics,Machine Learning,19,Multisource integration,5
-Diagnosis,Biological/omics,Machine Learning,19,Explainability (broad),18
-Diagnosis,Biological/omics,Machine Learning,19,Cross-site / cross-dataset evaluation,2
+Diagnosis,Biological/omics,Machine Learning,18,External validation,2
+Diagnosis,Biological/omics,Machine Learning,18,Multisource integration,4
+Diagnosis,Biological/omics,Machine Learning,18,Explainability (broad),17
+Diagnosis,Biological/omics,Machine Learning,18,Cross-site / cross-dataset evaluation,2
 Diagnosis,Physiological signals,Deep Learning,17,External validation,1
 Diagnosis,Physiological signals,Deep Learning,17,Multisource integration,0
 Diagnosis,Physiological signals,Deep Learning,17,Explainability (broad),8
 Diagnosis,Physiological signals,Deep Learning,17,Cross-site / cross-dataset evaluation,2
-Diagnosis,Structured clinical/questionnaire data,Machine Learning,16,External validation,2
+Diagnosis,Structured clinical/questionnaire data,Machine Learning,16,External validation,1
 Diagnosis,Structured clinical/questionnaire data,Machine Learning,16,Multisource integration,8
 Diagnosis,Structured clinical/questionnaire data,Machine Learning,16,Explainability (broad),14
 Diagnosis,Structured clinical/questionnaire data,Machine Learning,16,Cross-site / cross-dataset evaluation,1
 Diagnosis,Physiological signals,Machine Learning,14,External validation,1
 Diagnosis,Physiological signals,Machine Learning,14,Multisource integration,2
-Diagnosis,Physiological signals,Machine Learning,14,Explainability (broad),11
+Diagnosis,Physiological signals,Machine Learning,14,Explainability (broad),9
 Diagnosis,Physiological signals,Machine Learning,14,Cross-site / cross-dataset evaluation,1
 Diagnosis,Behavioral images/video/gaze/movement,Deep Learning,9,External validation,1
 Diagnosis,Behavioral images/video/gaze/movement,Deep Learning,9,Multisource integration,1
-Diagnosis,Behavioral images/video/gaze/movement,Deep Learning,9,Explainability (broad),5
+Diagnosis,Behavioral images/video/gaze/movement,Deep Learning,9,Explainability (broad),4
 Diagnosis,Behavioral images/video/gaze/movement,Deep Learning,9,Cross-site / cross-dataset evaluation,2
 Diagnosis,Multiple source categories,Machine Learning,9,External validation,2
 Diagnosis,Multiple source categories,Machine Learning,9,Multisource integration,9

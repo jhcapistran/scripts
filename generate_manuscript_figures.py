@@ -1,6 +1,6 @@
 """Generate publication Figures 2-8 directly from Supplementary Data S1.
 
-The 421-report workbook is the sole source of classifications. Figure 1
+The report-level workbook is the sole source of classifications. Figure 1
 (PRISMA) is managed in the manuscript.
 """
 from __future__ import annotations
@@ -20,10 +20,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "Supplementary_Data_S1.xlsx"
 WIDTH = 7.10
+N_REPORTS = 419
 STAGES = ('Prescreening','Screening','Diagnosis','Prognosis','Monitoring/intervention','Not specified')
 METHODS = ('Machine Learning','Deep Learning','Hybrid','Not specified')
 SOURCES = ('Neuroimaging','Structured clinical/questionnaire data','Behavioral images/video/gaze/movement','Physiological signals','Multiple source categories','Biological/omics','Text/language','Not specified','Audio/voice','Other biomedical/digital data')
-PRACTICES = (('External validation','External validation'),('Multisource integration','Multisource integration'),('Explainability: broad','Explainability (broad)'),('Cross-site or cross-dataset evaluation','Cross-site / cross-dataset evaluation'))
+PRACTICES = (('External validation','External validation'),('Multisource integration','Multisource integration'),('Explainability','Explainability (broad)'),('Cross-site or cross-dataset evaluation','Cross-site / cross-dataset evaluation'))
 REPORTING = ('Reported','Not reported in assessed sources','Not ascertainable')
 TIMINGS = ('Pre-decision','In-decision','Post-decision')
 MATURITY = ('Research only','Proposed only','Evaluated AI use','Not ascertainable')
@@ -38,27 +39,30 @@ SHORT_SRC = {'Structured clinical/questionnaire data':'Clinical/questionnaire','
 SHORT_AI = dict(zip(METHODS,('ML','DL','H','NS')))
 SHORT_STAGE = {'Monitoring/intervention':'Monitoring/int.'}
 PRACTICE_HEADERS = ('External\nvalidation','Multisource\nintegration','Explainability\n(broad)','Cross-site /\ncross-dataset')
-DOI_SHA256 = 'c0391238635a7c8e8c1a4608b1cb72d8a694b658774e326f0908d71df1055a8d'
+DOI_SHA256 = 'd0f6637fef940abfc9a43be61cbac8ec5b2d82493ebf1348d35323d4d9160ad7'
 # Manuscript integrity checks; never used to generate labels.
-MANUSCRIPT_STAGES = (9,109,213,22,38,30)
-MANUSCRIPT_AI = (215,161,26,19)
-MANUSCRIPT_SOURCE = (101,87,66,46,42,34,15,14,9,7)
-MANUSCRIPT_FAMILY = (63,34,29,23,20,19,16,14,12,10,6,7,6,4,3,2,2,2,83,21,45)
-MANUSCRIPT_MATURITY = (306,95,18,2)
-MANUSCRIPT_REPORTING = ((42,371,8),(109,301,11),(255,165,1),(83,332,6))
-MANUSCRIPT_TIMING = ((54,30,11),(4,1,13))
+MANUSCRIPT_STAGES = (9,109,212,22,38,29)
+MANUSCRIPT_AI = (213,161,26,19)
+MANUSCRIPT_SOURCE = (100,87,66,46,42,33,15,14,9,7)
+MANUSCRIPT_FAMILY = (63,34,29,23,20,19,15,14,12,9,6,7,6,4,3,2,2,2,83,21,45)
+MANUSCRIPT_MATURITY = (304,98,17,0)
+MANUSCRIPT_REPORTING = ((41,371,7),(107,301,11),(248,170,1),(84,329,6))
+MANUSCRIPT_TIMING = ((55,30,13),(3,1,13))
 
 
 def load_data(path):
     df = pd.read_excel(path,sheet_name='02_Included_reports',header=1)
     df = df.loc[df['Report ID'].astype(str).str.fullmatch(r'S\d{3}')].copy()
-    if df['Report ID'].tolist() != [f'S{i:03d}' for i in range(1,422)]:
-        raise ValueError('Expected exactly S001-S421 in order.')
+    if df['Report ID'].tolist() != [f'S{i:03d}' for i in range(1,N_REPORTS+1)]:
+        raise ValueError(f'Expected exactly S001-S{N_REPORTS:03d} in order.')
     doi = df['DOI'].astype(str).str.strip().str.lower().str.replace(r'^https?://(dx\.)?doi\.org/','',regex=True)
     if doi.duplicated().any() or hashlib.sha256(('\n'.join(doi)+'\n').encode()).hexdigest()!=DOI_SHA256:
         raise ValueError('DOI inventory mismatch.')
     df['Algorithm family'] = df['Algorithm family / identification status']
-    df['Maturity'] = df['Integration status'].map(lambda s: 'Evaluated AI use' if s in EVALUATED else s)
+    df['Maturity'] = df['Application-evidence status'].map(lambda s: 'Evaluated AI use' if s in EVALUATED else s)
+    # One decision-timing field: intended timing for proposed use, observed timing for evaluated use.
+    df['Intended decision timing'] = df['Decision timing'].where(df['Maturity'].eq('Proposed only'))
+    df['Observed decision timing'] = df['Decision timing'].where(df['Maturity'].eq('Evaluated AI use'))
     for field, allowed in [('Primary functional stage',STAGES),('AI category',METHODS),('Primary data source',SOURCES),('Algorithm family',FAMILIES),('Maturity',MATURITY),*[(f,REPORTING) for f,_ in PRACTICES]]:
         if df[field].isna().any() or not set(df[field]).issubset(allowed):
             raise ValueError(f'Unexpected or missing labels in {field}: {set(df[field])-set(allowed)}')
@@ -103,7 +107,7 @@ def check(df):
        'practices_reported':{lbl:int(df[f].eq('Reported').sum()) for f,lbl in PRACTICES},
        'selected_profiles':{'n_profiles':len(p),'reports':int(sum(n for _,n in p))},
        'timing_counts':timing_matrix(df).tolist()}
-    tests=[('stages',tuple(d['stage_counts'].values()),MANUSCRIPT_STAGES),('AI categories',tuple(d['method_counts'].values()),MANUSCRIPT_AI),('sources',tuple(d['source_counts'].values()),MANUSCRIPT_SOURCE),('families',tuple(d['family_counts'].values()),MANUSCRIPT_FAMILY),('evidence status',tuple(d['integration_counts'].values()),MANUSCRIPT_MATURITY),('RQ3',tuple(tuple(v.values()) for v in d['practice_reporting'].values()),MANUSCRIPT_REPORTING),('timing',tuple(map(tuple,d['timing_counts'])),MANUSCRIPT_TIMING),('profiles',(len(p),sum(n for _,n in p)),(16,268))]
+    tests=[('stages',tuple(d['stage_counts'].values()),MANUSCRIPT_STAGES),('AI categories',tuple(d['method_counts'].values()),MANUSCRIPT_AI),('sources',tuple(d['source_counts'].values()),MANUSCRIPT_SOURCE),('families',tuple(d['family_counts'].values()),MANUSCRIPT_FAMILY),('evidence status',tuple(d['integration_counts'].values()),MANUSCRIPT_MATURITY),('RQ3',tuple(tuple(v.values()) for v in d['practice_reporting'].values()),MANUSCRIPT_REPORTING),('timing',tuple(map(tuple,d['timing_counts'])),MANUSCRIPT_TIMING),('profiles',(len(p),sum(n for _,n in p)),(16,267))]
     for name,got,expected in tests:
         if got!=expected: raise ValueError(f'{name}: {got} != manuscript {expected}. Use the publication workbook.')
     return d
@@ -154,7 +158,7 @@ def colorbar(fig,im,rect,label,percent=False):
 
 def draw_figure2(df,out):
     t=pd.crosstab(df['Algorithm family'],df['Primary functional stage']).reindex(index=FAMILIES,columns=STAGES,fill_value=0)
-    assert t.values.sum()==421
+    assert t.values.sum()==N_REPORTS
     long=t.rename_axis(index='Algorithm_family',columns='Primary_functional_stage').stack().rename('Reports').reset_index()
     long.to_csv(out/'figure_02_algorithm_stage.csv',index=False)
     df[['Report ID','DOI','Primary functional stage','Algorithm family']].to_csv(out/'Figure_02_report_allocation.csv',index=False)
@@ -175,7 +179,7 @@ def draw_figure3(df,out):
     c=Counter(zip(df['Primary functional stage'],df['AI category'],df['Primary data source']))
     rows=[(s,a,src,c[s,a,src]) for s in STAGES for a in METHODS for src in SOURCES]
     pd.DataFrame(rows,columns=['Stage','AI_category','Data_source','Reports']).to_csv(out/'figure_03_method_source_stage.csv',index=False)
-    assert sum(r[-1] for r in rows)==421
+    assert sum(r[-1] for r in rows)==N_REPORTS
     ms=[np.array([[c[s,a,src] for a in METHODS] for src in SOURCES]) for s in STAGES]
     vmax=max(10,10*int(np.ceil(max(m.max() for m in ms)/10)))
     fig=plt.figure(figsize=(WIDTH,4.95))
@@ -211,7 +215,7 @@ def bars_table(out,n,labels,m,colors,headers,xlabel,height,left=.27,barwidth=.34
 
 def draw_figure4(df,out):
     m=pd.crosstab(df['Primary functional stage'],df['Maturity']).reindex(index=STAGES,columns=MATURITY,fill_value=0).to_numpy()
-    assert m.sum()==421
+    assert m.sum()==N_REPORTS
     pd.DataFrame([(s,a,int(m[i,j])) for i,s in enumerate(STAGES) for j,a in enumerate(MATURITY)],columns=['Stage','Maturity','Reports']).to_csv(out/'figure_04_integration_stage.csv',index=False)
     labels=[f'{s.replace("/","/"+chr(10))} (n={m[i].sum()})' for i,s in enumerate(STAGES)]
     bars_table(out,4,labels,m,MATURITY_COLORS,['Research\nonly','Proposed\nonly','Evaluated\nAI use','Not\nascertainable'],'Within-stage proportion (%)',3.0,left=.265,barwidth=.31)
@@ -224,10 +228,10 @@ def draw_figure5(df,out):
 
 
 def draw_figure6(df,out):
-    m=np.array([counts(df,f,REPORTING) for f,_ in PRACTICES]);assert (m.sum(1)==421).all()
+    m=np.array([counts(df,f,REPORTING) for f,_ in PRACTICES]);assert (m.sum(1)==N_REPORTS).all()
     pd.DataFrame([(l,s,int(m[i,j])) for i,(_,l) in enumerate(PRACTICES) for j,s in enumerate(REPORTING)],columns=['Practice','Reporting_status','Reports']).to_csv(out/'figure_06_practice_reporting.csv',index=False)
     labels=['External validation','Multisource integration','Explainability (broad)','Cross-site / cross-dataset\nevaluation']
-    bars_table(out,6,labels,m,REPORTING_COLORS,['Reported','Not reported\nin assessed\nsources','Not\nascertainable'],'Share of reports (N=421)',2.65,left=.285,barwidth=.335)
+    bars_table(out,6,labels,m,REPORTING_COLORS,['Reported','Not reported\nin assessed\nsources','Not\nascertainable'],f'Share of reports (N={N_REPORTS})',2.65,left=.285,barwidth=.335)
 
 
 def draw_figure7(df,out):
@@ -279,7 +283,7 @@ def main(argv=None):
     for n in a.figures:draws[n](df,a.output_dir)
     subset=df[df['Maturity'].isin(['Proposed only','Evaluated AI use'])]
     subset.groupby('Functional role').size().sort_values(ascending=False).rename('Reports').to_csv(a.output_dir/'table_03_functional_roles.csv')
-    (a.output_dir/'summary_421.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+    (a.output_dir/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
     print('Figures 2-8 and counts generated from the publication workbook.')
 
 if __name__=='__main__':main()

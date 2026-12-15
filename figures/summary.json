@@ -1,26 +1,26 @@
 {
-  "N": 421,
+  "N": 419,
   "stage_counts": {
     "Prescreening": 9,
     "Screening": 109,
-    "Diagnosis": 213,
+    "Diagnosis": 212,
     "Prognosis": 22,
     "Monitoring/intervention": 38,
-    "Not specified": 30
+    "Not specified": 29
   },
   "method_counts": {
-    "Machine Learning": 215,
+    "Machine Learning": 213,
     "Deep Learning": 161,
     "Hybrid": 26,
     "Not specified": 19
   },
   "source_counts": {
-    "Neuroimaging": 101,
+    "Neuroimaging": 100,
     "Structured clinical/questionnaire data": 87,
     "Behavioral images/video/gaze/movement": 66,
     "Physiological signals": 46,
     "Multiple source categories": 42,
-    "Biological/omics": 34,
+    "Biological/omics": 33,
     "Text/language": 15,
     "Not specified": 14,
     "Audio/voice": 9,
@@ -33,10 +33,10 @@
     "Transformers": 23,
     "Boosted-tree methods": 20,
     "Decision trees / rules": 19,
-    "Logistic regression": 16,
+    "Logistic regression": 15,
     "Graph neural networks": 14,
     "MLP / feedforward neural networks": 12,
-    "Clustering": 10,
+    "Clustering": 9,
     "Other specified computational methods": 6,
     "Other linear / regression models": 7,
     "Recurrent neural networks": 6,
@@ -50,56 +50,56 @@
     "Principal family not resolved": 45
   },
   "integration_counts": {
-    "Research only": 306,
-    "Proposed only": 95,
-    "Evaluated AI use": 18,
-    "Not ascertainable": 2
+    "Research only": 304,
+    "Proposed only": 98,
+    "Evaluated AI use": 17,
+    "Not ascertainable": 0
   },
   "practice_reporting": {
     "External validation": {
-      "Reported": 42,
+      "Reported": 41,
       "Not reported in assessed sources": 371,
-      "Not ascertainable": 8
+      "Not ascertainable": 7
     },
     "Multisource integration": {
-      "Reported": 109,
+      "Reported": 107,
       "Not reported in assessed sources": 301,
       "Not ascertainable": 11
     },
     "Explainability (broad)": {
-      "Reported": 255,
-      "Not reported in assessed sources": 165,
+      "Reported": 248,
+      "Not reported in assessed sources": 170,
       "Not ascertainable": 1
     },
     "Cross-site / cross-dataset evaluation": {
-      "Reported": 83,
-      "Not reported in assessed sources": 332,
+      "Reported": 84,
+      "Not reported in assessed sources": 329,
       "Not ascertainable": 6
     }
   },
   "practices_reported": {
-    "External validation": 42,
-    "Multisource integration": 109,
-    "Explainability (broad)": 255,
-    "Cross-site / cross-dataset evaluation": 83
+    "External validation": 41,
+    "Multisource integration": 107,
+    "Explainability (broad)": 248,
+    "Cross-site / cross-dataset evaluation": 84
   },
   "selected_profiles": {
     "n_profiles": 16,
-    "reports": 268
+    "reports": 267
   },
   "timing_counts": [
     [
-      54,
+      55,
       30,
-      11
+      13
     ],
     [
-      4,
+      3,
       1,
       13
     ]
   ],
   "source_file": "Supplementary_Data_S1.xlsx",
-  "source_sha256": "a40ac8f8ed233aff226eaf24a1d1254ce8884a2e9f9e5750f8dcf0fed4ba50a3",
-  "doi_sha256": "c0391238635a7c8e8c1a4608b1cb72d8a694b658774e326f0908d71df1055a8d"
+  "source_sha256": "378613fff313401e9cc9d10cf65cf29fb302f4e7da83d71603be92db863910d6",
+  "doi_sha256": "d0f6637fef940abfc9a43be61cbac8ec5b2d82493ebf1348d35323d4d9160ad7"
 }

@@ -37,7 +37,7 @@ Decision trees / rules,Monitoring/intervention,0
 Decision trees / rules,Not specified,1
 Logistic regression,Prescreening,1
 Logistic regression,Screening,3
-Logistic regression,Diagnosis,9
+Logistic regression,Diagnosis,8
 Logistic regression,Prognosis,1
 Logistic regression,Monitoring/intervention,0
 Logistic regression,Not specified,2
@@ -58,7 +58,7 @@ Clustering,Screening,1
 Clustering,Diagnosis,4
 Clustering,Prognosis,0
 Clustering,Monitoring/intervention,0
-Clustering,Not specified,5
+Clustering,Not specified,4
 Other specified computational methods,Prescreening,0
 Other specified computational methods,Screening,2
 Other specified computational methods,Diagnosis,4

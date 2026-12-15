@@ -84,7 +84,7 @@ Diagnosis,Machine Learning,Structured clinical/questionnaire data,16
 Diagnosis,Machine Learning,Behavioral images/video/gaze/movement,8
 Diagnosis,Machine Learning,Physiological signals,14
 Diagnosis,Machine Learning,Multiple source categories,9
-Diagnosis,Machine Learning,Biological/omics,19
+Diagnosis,Machine Learning,Biological/omics,18
 Diagnosis,Machine Learning,Text/language,0
 Diagnosis,Machine Learning,Not specified,1
 Diagnosis,Machine Learning,Audio/voice,1
@@ -199,7 +199,7 @@ Monitoring/intervention,Not specified,Text/language,2
 Monitoring/intervention,Not specified,Not specified,1
 Monitoring/intervention,Not specified,Audio/voice,1
 Monitoring/intervention,Not specified,Other biomedical/digital data,2
-Not specified,Machine Learning,Neuroimaging,5
+Not specified,Machine Learning,Neuroimaging,4
 Not specified,Machine Learning,Structured clinical/questionnaire data,7
 Not specified,Machine Learning,Behavioral images/video/gaze/movement,0
 Not specified,Machine Learning,Physiological signals,0

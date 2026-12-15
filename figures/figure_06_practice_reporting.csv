@@ -1,13 +1,13 @@
 Practice,Reporting_status,Reports
-External validation,Reported,42
+External validation,Reported,41
 External validation,Not reported in assessed sources,371
-External validation,Not ascertainable,8
-Multisource integration,Reported,109
+External validation,Not ascertainable,7
+Multisource integration,Reported,107
 Multisource integration,Not reported in assessed sources,301
 Multisource integration,Not ascertainable,11
-Explainability (broad),Reported,255
-Explainability (broad),Not reported in assessed sources,165
+Explainability (broad),Reported,248
+Explainability (broad),Not reported in assessed sources,170
 Explainability (broad),Not ascertainable,1
-Cross-site / cross-dataset evaluation,Reported,83
-Cross-site / cross-dataset evaluation,Not reported in assessed sources,332
+Cross-site / cross-dataset evaluation,Reported,84
+Cross-site / cross-dataset evaluation,Not reported in assessed sources,329
 Cross-site / cross-dataset evaluation,Not ascertainable,6

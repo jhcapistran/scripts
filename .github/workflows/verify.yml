@@ -1,4 +1,4 @@
-name: Verify publication figures (421 reports)
+name: Verify publication figures
 on:
   push:
     branches: [master]
@@ -23,8 +23,8 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Verify committed data and figures
-        run: python verify_figures_421.py
+        run: python verify_figures.py
       - name: Regenerate without changing repository files
         run: python generate_manuscript_figures.py --output-dir "$RUNNER_TEMP/publication-figures"
       - name: Verify regenerated figures and tabulations
-        run: python verify_figures_421.py --output-dir "$RUNNER_TEMP/publication-figures"
+        run: python verify_figures.py --output-dir "$RUNNER_TEMP/publication-figures"
